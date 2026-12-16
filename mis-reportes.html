@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="es-AR">
 <head>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#163C68">
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <script src="vendor/leaflet/leaflet.js"></script>
@@ -839,6 +843,8 @@ body.sin-sesion .sesion,body.sin-sesion nav.secc{display:none}
 
 /* El mapa no se monta sobre el header fijo: sus capas quedan encerradas en su propio contexto */
 .leaflet-container,.mapa-wrap{isolation:isolate}
+#ptos.zooming{opacity:0}
+#ptos{transition:opacity .12s}
 </style>
 </head>
 <body>
@@ -916,16 +922,6 @@ body.sin-sesion .sesion,body.sin-sesion nav.secc{display:none}
 <symbol id="i-candado" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></symbol>
 </defs></svg>
 
-<div class="prueba" role="region" aria-label="Prototipo">
-  <div class="in">
-    <span><b>Prototipo</b> Espacio personal de Mis Reportes. Los reportes, números y fechas son de ejemplo.</span>
-    <span class="acc">
-      <button type="button" id="esc100" aria-pressed="false">Escenario: 100 reportes</button>
-      <button type="button" id="verNotas" aria-pressed="false">Notas de diseño</button>
-      <button type="button" id="reiniciar">Restablecer ejemplo</button>
-    </span>
-  </div>
-</div>
 
 <header class="top">
   <div class="in">
@@ -1036,7 +1032,7 @@ function ejemplo(){return [
 
 /* ============================================================ ESTADO Y DATOS GUARDADOS */
 var KR='mi3f_panel_v2', KB='mi3f_nuevo_reporte_v1', KE='mi3f_enviados_v1', KS='mi3f_escenario_v1';
-var ESC100=(function(){try{return localStorage.getItem(KS)==='100'}catch(e){return false}})();
+var ESC100=false;   /* escenario de 100 reportes: sólo para pruebas internas */
 
 /* Escenario de uso intensivo (propuesta "Rediseño", sección 13): 94 reportes más,
    generados siempre igual (semilla fija) para que las pruebas se puedan repetir. */
@@ -1381,9 +1377,10 @@ function pintarPuntos(){
     if(g.m.length===1){ h+=botonPunto(g.m[0],g.m[0].x,g.m[0].y); return }
     if(g.id===grupoAbierto){
       /* separados en círculo alrededor del centro; el centro vuelve a juntarlos */
-      var rad=g.m.length===2?5:6.5;
-      h+='<span class="anillo" style="left:'+g.x+'%;top:'+g.y+'%;width:'+(rad*2+6)+'%;aspect-ratio:1"></span>';
-      g.m.forEach(function(p,i){var a=-Math.PI/2+i*2*Math.PI/g.m.length; h+=botonPunto(p,(g.x+rad*Math.cos(a)).toFixed(2),(g.y+rad*Math.sin(a)/0.6).toFixed(2),' miembro')});
+      /* separados en píxeles, con lugar para que no se toquen (botones de 42 px) */
+      var mb=$('#mapaB'), W=mb.clientWidth||700, H=mb.clientHeight||420, rad=Math.max(50, g.m.length*54/(2*Math.PI));
+      h+='<span class="anillo" style="left:'+g.x+'%;top:'+g.y+'%;width:'+Math.round(rad*2+58)+'px;aspect-ratio:1"></span>';
+      g.m.forEach(function(p,i){var a=-Math.PI/2+i*2*Math.PI/g.m.length; h+=botonPunto(p,(g.x+rad*Math.cos(a)/W*100).toFixed(2),(g.y+rad*Math.sin(a)/H*100).toFixed(2),' miembro')});
       h+='<button type="button" class="pto juntar" data-juntar style="left:'+g.x+'%;top:'+g.y+'%" aria-label="Volver a juntar los '+g.m.length+' lugares de '+esc(g.m[0].zona)+'">'+ic('i-x')+'</button>';
       return;
     }
@@ -1538,6 +1535,13 @@ function enlazarPuntos(){
     pintarBarrio(); var p=document.querySelector('[data-pto="'+ptoSel+'"]'); if(p){p.scrollIntoView({block:'nearest'}); p.focus()}
   }});
   document.querySelectorAll('[data-grupo]').forEach(function(b){b.onclick=function(){
+    /* primero acercamos el mapa hasta que se separen solos; si están en el mismo lugar, se abren en círculo */
+    var g=agrupar(puntos()).filter(function(x){return x.id===b.dataset.grupo})[0], lls=g?g.m.map(function(p){return p.ll}).filter(Boolean):[];
+    if(MAPA && lls.length>1 && MAPA.getZoom()<18){ var bb=L.latLngBounds(lls), sz=MAPA.getSize(), pd=Math.round(Math.min(sz.x,sz.y)*0.18);
+      var mismo=bb.getNorthEast().distanceTo(bb.getSouthWest())<3;   /* todos en el mismo punto: no se separan con zoom */
+      if(!mismo){ var zf=Math.min(18,MAPA.getBoundsZoom(bb,false,L.point(pd*2,pd*2)));
+        if(zf>=MAPA.getZoom()+1.5) MAPA.flyToBounds(bb,{padding:[pd,pd],maxZoom:18,duration:.45}); else MAPA.flyTo(bb.getCenter(),Math.min(18,MAPA.getZoom()+2),{duration:.45});
+        anunciar('Acercamos el mapa para separar los '+lls.length+' lugares.'); return } }
     grupoAbierto=b.dataset.grupo; pintarPuntos(); enlazarPuntos();
     var n=grupoAbierto.split('+').length, f=document.querySelector('.pto.miembro'); if(f) f.focus();
     anunciar('Separamos '+n+' lugares de la misma cuadra. Para juntarlos, usá el botón del centro o la tecla Escape.');
@@ -1561,7 +1565,9 @@ function iniciarMapa(){
   if(MAPA){try{MAPA.remove()}catch(e){} MAPA=null}
   var el=$('#mapaB'); if(!el||!window.L) return;
   var ptos=$('#ptos');
-  MAPA=L.map(el,{zoomAnimation:false,scrollWheelZoom:false,zoomControl:true,attributionControl:true,minZoom:12,maxZoom:19});
+  MAPA=L.map(el,{scrollWheelZoom:true,wheelPxPerZoomLevel:90,zoomSnap:0.25,zoomDelta:0.5,zoomControl:true,attributionControl:true,minZoom:12,maxZoom:19});
+  MAPA.on('zoomstart',function(){var c=$('#ptos'); if(c) c.classList.add('zooming')});
+  MAPA.on('zoomend',function(){var c=$('#ptos'); if(c) c.classList.remove('zooming'); if($('#ptos')){ pintarPuntos(); enlazarPuntos() }});
   L.tileLayer(OSM,{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(MAPA);
   MAPA.attributionControl.setPrefix(false);
   CAPA_CORTES=L.layerGroup().addTo(MAPA);
@@ -1781,7 +1787,7 @@ var MAPA_OB=null;
 function montarMapaObra(o){
   if(MAPA_OB){try{MAPA_OB.remove()}catch(e){} MAPA_OB=null}
   var el=$('#mapaObra'); if(!el||!window.L||!o.ll) return;
-  MAPA_OB=L.map(el,{scrollWheelZoom:false,minZoom:12,maxZoom:19});
+  MAPA_OB=L.map(el,{scrollWheelZoom:true,wheelPxPerZoomLevel:90,zoomSnap:0.25,zoomDelta:0.5,minZoom:12,maxZoom:19});
   L.tileLayer(OSM,{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(MAPA_OB); MAPA_OB.attributionControl.setPrefix(false);
   var pts=[o.ll];
   (o.cortes||[]).forEach(function(c){var col=c.tipo==='parcial'?'#E07A00':'#D32F2F';
@@ -1790,8 +1796,14 @@ function montarMapaObra(o){
   L.marker(o.ll,{icon:L.divIcon({className:'ob-pin',html:'<span class="pto obra" style="position:static;transform:none">'+ic('i-grua')+'</span>',iconSize:[42,42],iconAnchor:[21,21]}),title:o.nom}).addTo(MAPA_OB);
   if(pts.length>1) MAPA_OB.fitBounds(pts,{padding:[30,30],maxZoom:17}); else MAPA_OB.setView(o.ll,16);
 }
+/* Avance: en compu, si la obra no tiene calles cortadas, la tarjeta mide lo mismo que el render (ajuste del canvas, 16/12/2026) */
+function ajustarLadoObra(o){
+  var a=document.querySelector('.ob-lado'), r=document.querySelector('.ob-grid .render'); if(!a||!r) return;
+  a.style.display='grid';
+  a.style.height=(window.matchMedia('(min-width:60em)').matches && !(o.cortes||[]).length)?r.offsetHeight+'px':'';
+}
 function enlazarObra(o){
-  montarMapaObra(o);
+  montarMapaObra(o); ajustarLadoObra(o); window.onresize=function(){ajustarLadoObra(o)};
   function repintar(foco){var y=window.scrollY; $('#main').innerHTML=vObra(o); enlazarObra(o); window.scrollTo(0,y); var el=foco&&$(foco); if(el) el.focus()}
   function leer(){var d=$('#obDonde'), c=$('#obCom'); if(d) obForm.donde=d.value; if(c) obForm.com=c.value}
   document.querySelectorAll('input[name=obProb]').forEach(function(r){r.onchange=function(){leer(); obForm.prob=+r.value; obForm.err=''; repintar('input[name=obProb][value="'+r.value+'"]')}});
@@ -2040,15 +2052,6 @@ function enlazarDetalle(r){
   };
 }
 
-(function(){var v=null; try{v=localStorage.getItem('mi3f_notas')}catch(e){} if(v==='1') document.body.classList.add('con-notas'); $('#verNotas').setAttribute('aria-pressed',String(document.body.classList.contains('con-notas')))})();
-$('#verNotas').onclick=function(){var on=document.body.classList.toggle('con-notas'); this.setAttribute('aria-pressed',String(on)); try{localStorage.setItem('mi3f_notas',on?'1':'0')}catch(e){}};
-$('#reiniciar').onclick=function(){try{localStorage.removeItem(KR);localStorage.removeItem(KC)}catch(e){} CU=cuentaEjemplo(); barrioLoc=null; ptoSel=null; capas={abierto:true,resuelto:true,obra:true,corte:true}; grupoAbierto=null; Object.keys(BARRIO).forEach(function(k){BARRIO[k].forEach(function(p){delete p.tambien})}); R=datosBase(); LST={f:'todos',q:'',o:'act',p:1}; ultimoAbierto=null; ruta(); anunciar('Se restablecieron los datos de ejemplo.')};
-$('#esc100').setAttribute('aria-pressed',String(ESC100));
-$('#esc100').onclick=function(){
-  ESC100=!ESC100; try{localStorage.setItem(KS,ESC100?'100':'7')}catch(e){}
-  this.setAttribute('aria-pressed',String(ESC100)); R=datosBase(); guardar(); LST={f:'todos',q:'',o:'act',p:1}; ultimoAbierto=null; ruta();
-  anunciar(ESC100?'Escenario con 100 reportes.':'Escenario con 6 reportes.');
-};
 irA(false);
 </script>
 </body>
