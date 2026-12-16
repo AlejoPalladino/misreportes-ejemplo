@@ -752,8 +752,10 @@ aside.tuyo dt,.datos dt,.tres dt{letter-spacing:.08em}
 .pop-acc{display:flex;gap:.5rem 1rem;flex-wrap:wrap;align-items:center;padding:.7rem 1rem;border-top:1px solid var(--n300)}
 .pop-acc .btn{min-height:2.4rem}
 @media(max-width:40em){
-  .pop,.pop.abajo{position:relative;transform:none;width:auto;margin-top:.9rem}
-  .mapa-wrap{overflow:visible}
+  /* en el celular la tarjeta flota sobre el mapa igual que en la compu */
+  .barrio-grid .mapa{aspect-ratio:auto;height:34rem}
+  .pop{width:min(17.5rem,calc(100vw - 3rem))}
+  .pop-media{height:7.5rem}
 }
 
 /* ===================== CALLES CORTADAS (estilo Waze) ===================== */
@@ -817,7 +819,6 @@ nav.secc li.ayuda{margin-left:auto}
 #popB .pop{pointer-events:auto}
 .mapa .leaflet-control-attribution{font-size:.68rem}
 .mapa .leaflet-control-zoom a{color:var(--azul)}
-@media(max-width:40em){#popB{position:static}}
 
 .ob-donde{font-size:1.05rem;margin:1.4rem 0 .6rem}
 .ob-mapa{height:16rem;border-radius:var(--r-l);border:1px solid var(--n300);overflow:hidden;background:#E8ECEF;z-index:0}
@@ -1485,6 +1486,7 @@ function popHtml(p){
   return card(ic(CAT_IC[p.cat]),'ico '+p.k,EST[p.est].n,p.est,p.tipo,p.zona,p.k==='resuelto'?'Resuelto':'Reportado',cuando,
     esc(CAT_N[p.cat])+(p.tuyo?' <i>|</i> Es tuyo':'')+(p.vec?' <i>|</i> '+p.vec+' vecinos lo ven':''),acc);
 }
+var panPop=null;
 function pintarPop(){
   var c=$('#popB'); if(!c) return;
   var p=ptoSel&&puntos().concat(cortes()).filter(function(x){return x.id===ptoSel})[0];
@@ -1493,12 +1495,16 @@ function pintarPop(){
   c.innerHTML=popHtml(p);
   var m=$('#mapaB'), pop=$('#pop'), W=m.clientWidth, H=m.clientHeight, px=b.offsetLeft, py=b.offsetTop;
   var pw=pop.offsetWidth||352, lf=Math.max(pw/2+8,Math.min(W-pw/2-8,px));
-  if(window.matchMedia('(max-width:40em)').matches){ var f0=document.createElement('span'); f0.className='pop-fl'; f0.setAttribute('aria-hidden','true'); f0.style.left=px+'px'; f0.style.top='0px'; pop.insertBefore(f0,pop.firstChild) }
-  else {
+  {
     /* la tarjeta queda siempre dentro del mapa: arriba, abajo o al costado del punto */
     var ph=pop.offsetHeight, g=30, m8=8, top, left, cls;
     if(py-g-ph>=m8){ cls='arriba'; top=py-g-ph; left=lf-pw/2 }
     else if(py+g+ph<=H-m8){ cls='abajo'; top=py+g; left=lf-pw/2 }
+    else if(W<520 && MAPA && panPop!==ptoSel){
+      /* mapa angosto (celular): corremos el mapa para que la tarjeta entre arriba o abajo del punto */
+      panPop=ptoSel; var dA=py-(ph+g+m8), dB=py-(H-ph-g-m8), dy=Math.abs(dA)<Math.abs(dB)?dA:dB;
+      pop.style.visibility='hidden'; MAPA.panBy([0,dy],{animate:true,duration:.3}); return;
+    }
     else { cls=px>W/2?'izq':'der'; left=cls==='izq'?px-g-pw:px+g; top=Math.max(m8,Math.min(H-ph-m8,py-ph/2)); pop.style.setProperty('--fy',(py-top)+'px') }
     left=Math.max(m8,Math.min(W-pw-m8,left)); top=Math.max(m8,Math.min(H-ph-m8,top));
     pop.className='pop '+cls; pop.style.left=left+'px'; pop.style.top=top+'px';
@@ -1509,7 +1515,7 @@ function pintarPop(){
   }
   $('#popX').onclick=cerrarPop;
 }
-function cerrarPop(){var id=ptoSel; ptoSel=null; pintarBarrio(); var b=id&&document.querySelector('[data-pto="'+id+'"]'); if(b) b.focus()}
+function cerrarPop(){var id=ptoSel; ptoSel=null; panPop=null; pintarBarrio(); var b=id&&document.querySelector('[data-pto="'+id+'"]'); if(b) b.focus()}
 function puntosPropios(){
   var ya={}; (BARRIO[barrioLoc]||[]).forEach(function(p){if(p.tuyo) ya[p.tuyo]=1});
   return R.filter(function(r){return r.ll && !r.aporte && !ya[r.n] && (r.loc||'')===barrioLoc}).map(function(r){
