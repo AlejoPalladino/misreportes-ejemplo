@@ -769,7 +769,7 @@ aside.tuyo dt,.datos dt,.tres dt{letter-spacing:.08em}
 .estado.corte.parcial{color:var(--nar-texto);border-color:var(--nar-suave);background:var(--nar-claro)}
 .pop-img.ico.corte{background:#FDECEC;color:#D32F2F}
 .pop-img.ico.corte.parcial{background:var(--nar-claro);color:#E07A00}
-.ob-cortes{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--n300)}
+.ob-cortes{margin-top:1rem;padding:.9rem 1.1rem;border:1px solid var(--n300);border-left:4px solid #D32F2F;border-radius:var(--r-m,12px);background:#fff}
 .ob-cortes h3{font-size:1rem;display:flex;gap:.4rem;align-items:center}
 .ob-cortes h3 .ic{color:#D32F2F;width:1.2rem;height:1.2rem}
 .ob-cortes ul{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.6rem}
@@ -845,6 +845,47 @@ body.sin-sesion .sesion,body.sin-sesion nav.secc{display:none}
 .leaflet-container,.mapa-wrap{isolation:isolate}
 #ptos.zooming{opacity:0}
 #ptos{transition:opacity .12s}
+
+/* Obra con muchos reportes: versión compacta + panel */
+.ob-rep-sum{margin-top:.5rem;color:var(--n700)}
+.ob-rep-sum b{font-family:"Montserrat",sans-serif;color:var(--azul);font-size:1.15rem}
+.ob-rep-sum i{font-style:normal;color:var(--n500,#8A96A3);margin:0 .2rem}
+.ob-top-t{margin-top:1rem;font-family:"Inter",sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--n700)}
+.ob-top{list-style:none;margin:.4rem 0 0;padding:0}
+.ob-top li{display:grid;grid-template-columns:minmax(0,1fr) 7rem 1.8rem auto;gap:.4rem .9rem;align-items:center;padding:.6rem 0;border-top:1px solid var(--n300)}
+.ob-top li:first-child{border-top:0}
+.ob-top .tt{font-weight:600;line-height:1.3}
+.ob-top .meta{color:var(--n700);font-size:.82rem;margin-top:.1rem}
+.ob-top .bar{height:.45rem;border-radius:999px;background:var(--n300);overflow:hidden}
+.ob-top .bar i{display:block;height:100%;background:var(--nar);border-radius:999px}
+.ob-top .n{font:700 1rem/1 "Montserrat",sans-serif;color:var(--nar-texto);text-align:right}
+.ob-top .btn{min-height:2.2rem}
+.ob-top .sumado{display:inline-flex;align-items:center;gap:.3rem;color:var(--ok-osc);font-weight:600;font-size:.85rem}
+.ob-top .sumado .ic{width:1rem;height:1rem}
+.ob-top-mas{margin-top:.4rem;color:var(--n700);font-size:.88rem}
+.ob-ver{margin-top:.9rem}
+.ob-velo{position:fixed;inset:0;background:rgba(0,13,29,.45);z-index:1000}
+.ob-panel{position:fixed;top:0;right:0;bottom:0;width:min(30rem,100%);background:#fff;z-index:1001;display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(0,13,29,.22)}
+.pan-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:1.1rem 1.25rem .6rem}
+.pan-cab h2{font-size:1.25rem;margin-top:.15rem}
+.pan-x{flex:0 0 auto;width:2.5rem;height:2.5rem;border-radius:999px;border:1px solid var(--n300);background:#fff;color:var(--azul);display:grid;place-items:center;cursor:pointer}
+.pan-f{padding:0 1.25rem .8rem;border-bottom:1px solid var(--n300);margin:0}
+.pan-l{list-style:none;margin:0;padding:0 1.25rem 1.5rem;overflow-y:auto;flex:1}
+.pan-l li{padding:.8rem 0;border-bottom:1px solid var(--n300)}
+.pan-l .tt{font-weight:600}
+.pan-l .meta{display:flex;align-items:center;gap:.3rem;color:var(--n700);font-size:.86rem;margin-top:.15rem}
+.pan-l .meta .ic{width:.95rem;height:.95rem;color:var(--azul);flex:0 0 auto}
+.pan-l .acc{display:flex;gap:.4rem 1rem;flex-wrap:wrap;align-items:center;margin-top:.45rem}
+body.con-panel{overflow:hidden}
+@media(max-width:40em){
+  .ob-top li{grid-template-columns:minmax(0,1fr) 1.4rem auto;row-gap:.45rem;column-gap:.6rem}
+  .ob-top .tx{grid-column:1/-1}
+  .ob-top .bar{grid-column:1;grid-row:2}.ob-top .n{grid-column:2;grid-row:2}
+  .ob-top .btn,.ob-top .sumado{grid-column:3;grid-row:2}
+  .ob-panel{top:auto;height:92vh;width:100%;border-radius:var(--r-l) var(--r-l) 0 0}
+}
+.ya-n{display:block;margin-top:.2rem;font-family:"Inter",sans-serif;font-size:.78rem;font-weight:600;color:var(--nar-texto)}
+@media(max-width:40em){.ob-rep-res dd{font-size:1.3rem}.ob-rep-res div{padding:.6rem .7rem}.ob-sub li{grid-template-columns:minmax(0,1fr) auto}.ob-sub .h{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -1607,7 +1648,21 @@ var OBRAS={Caseros:[
    ini:'2026-11-02', fin:'2027-09-30', emp:'Vial Tres S.R.L.', exp:'EX-2026-01391',
    desc:'Paso bajo nivel de dos carriles para cruzar las vías sin barreras, con veredas anchas, iluminación y murales.',
    cortes:[{id:'c1', calle:'Gral. Hornos a 100 m de cada lado de las vías', tipo:'total', hasta:'2027-09-30', desvio:'Desvío por Av. San Martín y Bonifacini.', line:[[-34.6033,-58.56912],[-34.6096,-58.56950]], mll:[-34.6039,-58.56917]}],
-   etapas:[['Excavación y submuración',70],['Estructura del túnel',10],['Pavimento y desagües',0],['Iluminación y murales',0]], reps:[]},
+   etapas:[['Excavación y submuración',70],['Estructura del túnel',10],['Pavimento y desagües',0],['Iluminación y murales',0]],
+   reps:[{t:'Hay materiales o escombros en la vereda o la calle', zona:'Gral. Hornos al 4500', est:'revision', dias:1, vec:4},
+     {t:'Hay materiales o escombros en la vereda o la calle', zona:'Gral. Hornos y Sabattini', est:'revision', dias:3, vec:2},
+     {t:'Hay materiales o escombros en la vereda o la calle', zona:'Gral. Hornos al 4600', est:'recibido', dias:0, vec:0},
+     {t:'Hay materiales o escombros en la vereda o la calle', zona:'Gral. Hornos al 4400', est:'resuelto', dias:12, vec:3},
+     {t:'Trabajan fuera de horario o hacen mucho ruido', zona:'Gral. Hornos al 4500', est:'revision', dias:2, vec:6},
+     {t:'Trabajan fuera de horario o hacen mucho ruido', zona:'Gral. Hornos al 4600', est:'revision', dias:5, vec:3},
+     {t:'Trabajan fuera de horario o hacen mucho ruido', zona:'Las vías, lado sur', est:'resuelto', dias:20, vec:1},
+     {t:'No puedo entrar a mi casa o garaje', zona:'Gral. Hornos al 4550', est:'resolucion', dias:4, vec:1},
+     {t:'No puedo entrar a mi casa o garaje', zona:'Gral. Hornos al 4480', est:'revision', dias:1, vec:0},
+     {t:'Falta vallado o señalización', zona:'Gral. Hornos y las vías', est:'resolucion', dias:6, vec:5},
+     {t:'Falta vallado o señalización', zona:'Gral. Hornos al 4600', est:'resuelto', dias:15, vec:2},
+     {t:'La obra está parada hace días', zona:'Todo el túnel', est:'revision', dias:2, vec:9},
+     {t:'Otro problema con la obra', zona:'Gral. Hornos al 4500', est:'recibido', dias:0, vec:0},
+     {t:'Hay materiales o escombros en la vereda o la calle', zona:'Gral. Hornos al 4520', est:'resuelto', dias:25, vec:1}]},
   {id:'paseo-artes', nom:'Paseo de las Artes y nuevo puente peatonal', tipo:'Espacio público', dir:'Valentín Gómez y las vías, Caseros', est:'curso', pct:20, ll:[-34.60545,-58.5602],
    ini:'2026-10-05', fin:'2027-12-20', emp:'Obras Urbanas Caseros S.A.', exp:'EX-2026-01422',
    desc:'Puente peatonal sobre las vías con rampas y escaleras, paseo con canteros y bancos junto a la estación.',
@@ -1741,6 +1796,51 @@ function enlazarObras(){
   document.querySelectorAll('[data-obf]').forEach(function(b){b.onclick=function(){obFiltro=b.dataset.obf; $('#obrasSec').outerHTML=seccionObras(); enlazarObras(); var f=document.querySelector('[data-obf="'+obFiltro+'"]'); if(f) f.focus(); anunciar(document.querySelectorAll('.obra-card').length+' obras en la lista')}});
 }
 
+/* Obra con muchos reportes (16/12/2026): resumen, filtro abiertos/resueltos y reportes agrupados por problema.
+   Cada grupo muestra cuántos reportes y vecinos hay; se abre para ver cada reporte. */
+var obRep={f:'abiertos',panel:false,id:null};
+function gruposObra(o,f){
+  var g={}, orden=[];
+  o.reps.forEach(function(r,i){ if(f==='abiertos'&&r.est==='resuelto') return; if(f==='resueltos'&&r.est!=='resuelto') return;
+    if(!g[r.t]){g[r.t]={t:r.t,rs:[]}; orden.push(r.t)} g[r.t].rs.push({i:i,r:r}) });
+  return orden.map(function(k){var G=g[k];
+    G.ab=G.rs.filter(function(x){return x.r.est!=='resuelto'}).length; G.res=G.rs.length-G.ab;
+    G.vec=G.rs.reduce(function(a,x){return a+x.r.vec+(x.r.tambien?1:0)},0); G.ult=Math.min.apply(null,G.rs.map(function(x){return x.r.dias}));
+    G.yo=G.rs.some(function(x){return x.r.tambien}); return G})
+    .sort(function(a,b){return b.ab-a.ab||b.vec-a.vec||a.ult-b.ult});
+}
+function haceTxt(d){return d===0?'hoy':d===1?'ayer':'hace '+d+' días'}
+function repsMuchos(o){
+  if(obRep.id!==o.id) obRep={f:'abiertos',panel:false,id:o.id};
+  var ab=o.reps.filter(function(r){return r.est!=='resuelto'}).length, res=o.reps.length-ab, vec=o.reps.reduce(function(a,r){return a+r.vec+(r.tambien?1:0)},0);
+  var gs=gruposObra(o,'abiertos'), top=gs.slice(0,window.matchMedia('(max-width:40em)').matches?3:5), mx=Math.max.apply(null,top.map(function(G){return G.ab}).concat([1]));
+  /* versión compacta (16/12/2026): los problemas más reportados en una línea cada uno; la lista completa, en un panel aparte */
+  var h='<p class="ob-rep-sum"><b>'+ab+'</b> abiertos <i>·</i> <b>'+res+'</b> resueltos <i>·</i> <b>'+vec+'</b> vecinos lo ven</p>';
+  if(top.length){
+    h+='<p class="ob-top-t">Lo más reportado</p><ul class="ob-top">'+top.map(function(G){
+      var abR=G.rs.filter(function(x){return x.r.est!=='resuelto'})[0];
+      return '<li><div class="tx"><p class="tt">'+esc(G.t)+'</p><p class="meta">'+G.vec+(G.vec===1?' vecino lo ve':' vecinos lo ven')+' · el último '+haceTxt(G.ult)+'</p></div>'+
+        '<div class="bar" aria-hidden="true"><i style="width:'+Math.round(G.ab/mx*100)+'%"></i></div><span class="n" aria-label="'+G.ab+(G.ab===1?' reporte abierto':' reportes abiertos')+'">'+G.ab+'</span>'+
+        (G.yo?'<span class="sumado" title="Avisaste que también lo ves">'+ic('i-check')+'<span>Sumado</span></span>':'<button type="button" class="btn btn-chico" data-obtam="'+abR.i+'" aria-label="Yo también lo veo: '+esc(G.t)+'">Yo también</button>')+'</li>'}).join('')+'</ul>';
+    if(gs.length>top.length) h+='<p class="ob-top-mas">Y '+(gs.length-top.length)+(gs.length-top.length===1?' problema más':' problemas más')+' con reportes abiertos.</p>';
+  }
+  h+='<button type="button" class="btn btn-chico ob-ver" data-obpanel aria-haspopup="dialog">'+ic('i-clip')+'Ver los '+o.reps.length+' reportes</button>';
+  if(obRep.panel) h+=panelReps(o);
+  return h+'<p class="nota"><b>Nota</b>Con muchos reportes, la obra no los lista todos: muestra el resumen y los problemas con más reportes abiertos (5 en compu, 3 en celular), en una línea cada uno, con «Yo también». La lista completa se abre en un panel con filtro y se recorre adentro del panel, sin alargar la página.</p>'+
+    '<p class="nota regla"><b>Regla a definir</b>Si el área une reportes del mismo problema en la misma cuadra (propuesta: sí, como en «¿Ya lo reportaste?») y desde cuántos reportes abiertos del mismo problema se avisa a la inspección de la obra.</p>';
+}
+function panelReps(o){
+  var f=obRep.f, lista=o.reps.map(function(r,i){return {i:i,r:r}}).filter(function(x){return f==='todos'||(f==='abiertos'?x.r.est!=='resuelto':x.r.est==='resuelto')})
+    .sort(function(a,b){return a.r.dias-b.r.dias});
+  var ab=o.reps.filter(function(r){return r.est!=='resuelto'}).length;
+  return '<div class="ob-velo" data-obcerrar></div><div class="ob-panel" role="dialog" aria-modal="true" aria-labelledby="tPan">'+
+    '<div class="pan-cab"><div><p class="pre">'+esc(o.nom)+'</p><h2 id="tPan" tabindex="-1">Reportes sobre la obra</h2></div><button type="button" class="pan-x" data-obcerrar aria-label="Cerrar">'+ic('i-x')+'</button></div>'+
+    '<div class="filtros pan-f" role="group" aria-label="Mostrar">'+[['abiertos','Abiertos',ab],['resueltos','Resueltos',o.reps.length-ab],['todos','Todos',o.reps.length]].map(function(x){
+      return '<button type="button" data-obrf="'+x[0]+'" aria-pressed="'+(f===x[0])+'">'+x[1]+' <span class="c">'+x[2]+'</span></button>'}).join('')+'</div>'+
+    '<ul class="pan-l">'+lista.map(function(x){var r=x.r, v=r.vec+(r.tambien?1:0);
+      return '<li><p class="tt">'+esc(r.t)+'</p><p class="meta">'+ic('i-pin')+esc(r.zona)+' · '+haceTxt(r.dias)+' · '+v+(v===1?' vecino':' vecinos')+'</p>'+
+        '<div class="acc"><span class="estado '+r.est+'">'+EST[r.est].n+'</span>'+(r.est==='resuelto'?'':r.tambien?'<span class="yo-tambien">'+ic('i-check')+'Lo ves también</span>':'<button type="button" class="link" data-obtam="'+x.i+'">Yo también lo veo</button>')+'</div></li>'}).join('')+'</ul></div>';
+}
 function vObra(o){
   var fin=o.est==='fin', F=obForm, probs=OB_PROB[o.est];
   var etapasH='<section class="panel ob-sec" aria-labelledby="tEt"><h2 id="tEt">Etapas de la obra</h2><ol class="etapas">'+o.etapas.map(function(e){
@@ -1750,16 +1850,17 @@ function vObra(o){
     '<div class="ob-banda'+(fin?' fin':'')+'"><span class="bi">'+ic(fin?'i-check':'i-grua')+'</span><div><b>'+(fin?'Obra terminada':'Obra en curso · '+o.pct+'%')+'</b><p>'+
       (fin?'Terminó el '+fd(o.fin)+'. Está en garantía hasta el '+fd(o.gar)+' de '+o.gar.slice(0,4)+': si algo quedó mal, la empresa lo tiene que arreglar.':'Empezó el '+fd(o.ini)+' y termina en '+mesAnio(o.fin)+'. La fecha puede moverse por lluvia.')+'</p></div></div>'+
     '<div class="ob-grid"><div><figure style="margin:0">'+render(o,false)+'<figcaption class="small" style="color:var(--n700);margin-top:.5rem">'+esc(o.desc)+'</figcaption></figure>'+
-    (o.ll?'<h2 class="ob-donde">Dónde queda</h2><div class="ob-mapa" id="mapaObra" role="img" aria-label="Mapa: ubicación de la obra'+((o.cortes||[]).length?' y calles cortadas':'')+'"></div>':'')+
+    ((o.cortes||[]).length?'<div class="ob-cortes"><h3>'+ic('i-corte')+'Calles cortadas</h3><ul>'+o.cortes.map(function(c){return '<li><b>'+esc(c.calle)+' · '+(c.tipo==='parcial'?'media calzada':'corte total')+'</b><span>'+hastaTxt(c)+'. '+esc(c.desvio)+'</span></li>'}).join('')+'</ul></div>':'')+
     '</div>'+
     '<aside class="panel ob-lado" aria-labelledby="tAv"><h2 id="tAv">Avance</h2><div class="ob-pct'+(fin?' fin':'')+'"><b>'+o.pct+'%</b><span>'+(fin?'terminada':'de la obra')+'</span></div>'+
       '<div class="barra'+(fin?' fin':'')+'" role="img" aria-label="Avance '+o.pct+'%"><i style="width:'+o.pct+'%"></i></div>'+
       '<dl><div><dt>Empezó</dt><dd>'+fd(o.ini)+' de '+o.ini.slice(0,4)+'</dd></div><div><dt>'+(fin?'Terminó':'Termina')+'</dt><dd>'+(fin?fd(o.fin)+' de '+o.fin.slice(0,4):mesAnio(o.fin)+'<small>Fecha prevista</small>')+'</dd></div>'+
       '<div><dt>Empresa</dt><dd>'+esc(o.emp)+'</dd></div><div><dt>Expediente</dt><dd>'+esc(o.exp)+'</dd></div></dl>'+
-      ((o.cortes||[]).length?'<div class="ob-cortes"><h3>'+ic('i-corte')+'Calles cortadas</h3><ul>'+o.cortes.map(function(c){return '<li><b>'+esc(c.calle)+' · '+(c.tipo==='parcial'?'media calzada':'corte total')+'</b><span>'+hastaTxt(c)+'. '+esc(c.desvio)+'</span></li>'}).join('')+'</ul></div>':'')+'</aside></div>'+etapasH;
+      '</aside></div>'+etapasH;
   /* reportes de la obra */
   h+='<section class="panel ob-sec" aria-labelledby="tRo"><h2 id="tRo">Reportes sobre esta obra</h2>';
-  if(o.reps.length) h+='<ul class="ob-reps">'+o.reps.map(function(r,i){
+  if(o.reps.length>4) h+=repsMuchos(o);
+  else if(o.reps.length) h+='<ul class="ob-reps">'+o.reps.map(function(r,i){
       return '<li><p class="tt">'+esc(r.t)+'</p><p class="meta">'+esc(r.zona)+' · reportado hace '+r.dias+' días · '+(r.vec+(r.tambien?1:0))+(r.vec+(r.tambien?1:0)===1?' vecino lo ve':' vecinos lo ven')+'</p><div class="acc"><span class="estado '+r.est+'">'+EST[r.est].n+'</span>'+
         (r.est==='resuelto'?'':r.tambien?'<span class="yo-tambien">'+ic('i-check')+'Avisaste que también lo ves</span>':'<button type="button" class="btn btn-chico" data-obtam="'+i+'">Yo también lo veo</button>')+'</div></li>'}).join('')+'</ul>';
   else h+='<p style="margin-top:.5rem;color:var(--n700)">Nadie reportó problemas de esta obra.</p>';
@@ -1772,7 +1873,7 @@ function vObra(o){
   }else{
     h+='<p style="margin-top:.3rem;color:var(--n700)">'+(fin?'Si la obra dejó algo roto, sin terminar o sucio, contanos. Ya sabemos de qué obra se trata: no hace falta que elijas categoría ni marques el mapa.':'Si la obra genera un problema en la cuadra, contanos. Ya sabemos de qué obra se trata: no hace falta que elijas categoría ni marques el mapa.')+'</p>'+
       '<div class="ob-form"><fieldset'+(F.err?' aria-describedby="obErr"':'')+'><legend>¿Qué pasa?</legend><div class="ob-ops">'+probs.map(function(p,i){
-        return '<label><input type="radio" name="obProb" value="'+i+'"'+(F.prob===i?' checked':'')+'>'+esc(p)+'</label>'}).join('')+'</div>'+
+        var na=o.reps.filter(function(r){return r.t===p&&r.est!=='resuelto'}).length; return '<label><input type="radio" name="obProb" value="'+i+'"'+(F.prob===i?' checked':'')+'><span>'+esc(p)+(na?'<span class="ya-n">Ya hay '+na+(na===1?' reporte abierto':' reportes abiertos')+'</span>':'')+'</span></label>'}).join('')+'</div>'+
         (F.err?'<p class="ob-err" id="obErr">'+ic('i-info')+esc(F.err)+'</p>':'')+'</fieldset>'+
       '<div class="ob-campos"><div><label for="obDonde">¿En qué parte de la obra?<span class="hint">Opcional. Por ejemplo: «frente al 3450», «esquina con Lisandro Medina».</span></label><input id="obDonde" autocomplete="off" value="'+esc(F.donde||'')+'"></div>'+
         '<div><label for="obCom">Contanos más<span class="hint">Opcional.</span></label><textarea id="obCom">'+esc(F.com||'')+'</textarea></div></div>'+
@@ -1799,14 +1900,21 @@ function montarMapaObra(o){
 /* Avance: en compu, si la obra no tiene calles cortadas, la tarjeta mide lo mismo que el render (ajuste del canvas, 16/12/2026) */
 function ajustarLadoObra(o){
   var a=document.querySelector('.ob-lado'), r=document.querySelector('.ob-grid .render'); if(!a||!r) return;
-  a.style.display='grid';
-  a.style.height=(window.matchMedia('(min-width:60em)').matches && !(o.cortes||[]).length)?r.offsetHeight+'px':'';
+  a.style.display='grid'; a.style.height=''; r.style.height='';
+  if(!window.matchMedia('(min-width:60em)').matches) return;
+  /* render y cuadro de avance con la misma altura: el más bajo se estira hasta el otro */
+  var ha=a.offsetHeight, hr=r.offsetHeight;
+  if(ha<=hr) a.style.height=hr+'px'; else r.style.height=ha+'px';
 }
 function enlazarObra(o){
   montarMapaObra(o); ajustarLadoObra(o); window.onresize=function(){ajustarLadoObra(o)};
-  function repintar(foco){var y=window.scrollY; $('#main').innerHTML=vObra(o); enlazarObra(o); window.scrollTo(0,y); var el=foco&&$(foco); if(el) el.focus()}
+  function repintar(foco){var y=window.scrollY, pl=document.querySelector('.pan-l'), py=pl?pl.scrollTop:0; $('#main').innerHTML=vObra(o); enlazarObra(o); window.scrollTo(0,y); var pl2=document.querySelector('.pan-l'); if(pl2) pl2.scrollTop=py; var el=foco&&document.querySelector(foco); if(el) el.focus({preventScroll:true})}
   function leer(){var d=$('#obDonde'), c=$('#obCom'); if(d) obForm.donde=d.value; if(c) obForm.com=c.value}
   document.querySelectorAll('input[name=obProb]').forEach(function(r){r.onchange=function(){leer(); obForm.prob=+r.value; obForm.err=''; repintar('input[name=obProb][value="'+r.value+'"]')}});
+  document.querySelectorAll('[data-obrf]').forEach(function(b){b.onclick=function(){obRep.f=b.dataset.obrf; repintar('[data-obrf="'+obRep.f+'"]')}});
+  var vp=document.querySelector('[data-obpanel]'); if(vp) vp.onclick=function(){obRep.panel=true; document.body.classList.add('con-panel'); repintar('#tPan')};
+  document.querySelectorAll('[data-obcerrar]').forEach(function(b){b.onclick=function(){obRep.panel=false; document.body.classList.remove('con-panel'); repintar('[data-obpanel]')}});
+  var pn=document.querySelector('.ob-panel'); if(pn) pn.onkeydown=function(e){ if(e.key==='Escape'){ obRep.panel=false; document.body.classList.remove('con-panel'); repintar('[data-obpanel]') } };
   document.querySelectorAll('[data-obtam]').forEach(function(b){b.onclick=function(){o.reps[+b.dataset.obtam].tambien=true; anunciar('Gracias. Le avisamos al área que otro vecino también lo ve.'); repintar('#tRo')}});
   var f=$('#obFoto'); if(f) f.onclick=function(){leer(); obForm.fotos=Math.min(obForm.fotos+1,3); repintar('#obFoto'); anunciar($('#obFotoTx').textContent)};
   var e=$('#obEnviar'); if(e) e.onclick=function(){
@@ -2016,7 +2124,7 @@ function irA(foco){
   if(v){ v.focus({preventScroll:true}); v.closest('tr').scrollIntoView({block:'center'}); return }   /* volver del detalle: misma fila */
   var t=$('#t1'); if(t&&foco!==false) t.focus(); window.scrollTo(0,0);
 }
-window.addEventListener('hashchange',function(){formAbierto=null; errorForm=''; irA()});
+window.addEventListener('hashchange',function(){formAbierto=null; errorForm=''; obRep.panel=false; document.body.classList.remove('con-panel'); irA()});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-salir]'); if(a) salirSesion(e)});
 
 function enlazarLista(){
