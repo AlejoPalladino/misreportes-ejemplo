@@ -566,6 +566,9 @@ nav.secc li.ayuda{margin-left:auto}
 .mini-mapa .vos-osm .vos{margin:0;position:relative;display:block;width:44px;height:40px}
 .mini-mapa .vos-osm .vos svg{width:40px;height:40px;margin:0 2px}
 .mini-mapa .mk-osm .mk{position:static;transform:none}
+
+/* El mapa no se monta sobre el header fijo: sus capas quedan encerradas en su propio contexto */
+.leaflet-container,.mapa-wrap{isolation:isolate}
 </style>
 </head>
 <body>

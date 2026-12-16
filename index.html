@@ -2009,6 +2009,9 @@ body[data-modo="login"] #login{display:grid}
 }
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* El mapa no se monta sobre el header fijo: sus capas quedan encerradas en su propio contexto */
+.leaflet-container,.mapa-wrap{isolation:isolate}
 </style>
 </head>
 <body data-modo="publico">

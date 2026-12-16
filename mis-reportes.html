@@ -836,6 +836,9 @@ body.sin-sesion .sesion,body.sin-sesion nav.secc{display:none}
 .ing-pie{margin-top:1.1rem;text-align:center}
 .ing-proto{margin-top:1rem;font-size:.8rem;color:var(--n700);text-align:center}
 #fIng .error{display:flex;gap:.4rem;align-items:center;color:var(--err-osc);font-weight:600;font-size:.9rem;margin:0}
+
+/* El mapa no se monta sobre el header fijo: sus capas quedan encerradas en su propio contexto */
+.leaflet-container,.mapa-wrap{isolation:isolate}
 </style>
 </head>
 <body>
@@ -1588,16 +1591,16 @@ function enlazarBarrio(){
    Obras públicas del barrio: render, avance y reportes del vecino durante la
    obra y después (post obra). Datos de ejemplo, sólo Caseros (15/12/2026). */
 var OBRAS={Caseros:[
-  {id:'eje-hornos', nom:'Eje Acceso Hornos', tipo:'Espacio público', dir:'Gral. Hornos, al sur de las vías, Caseros', est:'curso', pct:65, ll:[-34.6139,-58.56985],
+  {id:'eje-hornos', nom:'Eje Acceso Hornos', tipo:'Espacio público', dir:'Gral. Hornos, al sur de las vías, Caseros', est:'curso', pct:65, ll:[-34.6131,-58.5686],
    ini:'2026-08-03', fin:'2027-03-31', emp:'Constructora del Oeste S.A.', exp:'EX-2026-01184',
    desc:'Veredas nuevas, canteros con plantas, rampas accesibles, luminarias LED y sendas peatonales en todo el acceso.',
-   cortes:[{id:'c2', calle:'Gral. Hornos, mano hacia Morón', tipo:'parcial', hasta:'2027-03-31', desvio:'Se circula por un carril. Sin estacionamiento.', line:[[-34.6119,-58.56966],[-34.61597,-58.56992]], mll:[-34.6129,-58.56975]}],
+   cortes:[{id:'c2', calle:'Gral. Hornos, mano hacia Morón', tipo:'parcial', hasta:'2027-03-31', desvio:'Se circula por un carril. Sin estacionamiento.', line:[[-34.6119,-58.56966],[-34.61597,-58.56992]], mll:[-34.6151,-58.56986]}],
    etapas:[['Retiro de veredas y cordones',100],['Veredas y rampas',80],['Canteros y forestación',45],['Luminarias LED',0]],
    reps:[{t:'Falta vallado o señalización', zona:'Gral. Hornos al sur de las vías', est:'revision', dias:4, vec:2}]},
-  {id:'tunel-hornos', nom:'Túnel de Hornos', tipo:'Vialidad', dir:'Gral. Hornos y las vías, Caseros', est:'curso', pct:30, ll:[-34.6062,-58.56935],
+  {id:'tunel-hornos', nom:'Túnel de Hornos', tipo:'Vialidad', dir:'Gral. Hornos y las vías, Caseros', est:'curso', pct:30, ll:[-34.6067,-58.5682],
    ini:'2026-11-02', fin:'2027-09-30', emp:'Vial Tres S.R.L.', exp:'EX-2026-01391',
    desc:'Paso bajo nivel de dos carriles para cruzar las vías sin barreras, con veredas anchas, iluminación y murales.',
-   cortes:[{id:'c1', calle:'Gral. Hornos a 100 m de cada lado de las vías', tipo:'total', hasta:'2027-09-30', desvio:'Desvío por Av. San Martín y Bonifacini.', line:[[-34.6033,-58.56912],[-34.6096,-58.56950]], mll:[-34.6046,-58.56922]}],
+   cortes:[{id:'c1', calle:'Gral. Hornos a 100 m de cada lado de las vías', tipo:'total', hasta:'2027-09-30', desvio:'Desvío por Av. San Martín y Bonifacini.', line:[[-34.6033,-58.56912],[-34.6096,-58.56950]], mll:[-34.6039,-58.56917]}],
    etapas:[['Excavación y submuración',70],['Estructura del túnel',10],['Pavimento y desagües',0],['Iluminación y murales',0]], reps:[]},
   {id:'paseo-artes', nom:'Paseo de las Artes y nuevo puente peatonal', tipo:'Espacio público', dir:'Valentín Gómez y las vías, Caseros', est:'curso', pct:20, ll:[-34.60545,-58.5602],
    ini:'2026-10-05', fin:'2027-12-20', emp:'Obras Urbanas Caseros S.A.', exp:'EX-2026-01422',
