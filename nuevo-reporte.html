@@ -993,7 +993,7 @@ function paso1(){
   var ORD=Object.keys(CATS).filter(function(k){return k!=='TE'&&k!=='OT'}); if(CATS.TE) ORD.push('TE'); if(CATS.OT) ORD.push('OT');
   ORD.forEach(function(k){
     var lista=SIT.filter(function(s){return s.cat===k});
-    h+='<details'+(k==='HU'?' open':'')+'><summary><span class="ico">'+ic(CATS[k].ic)+'</span>'+esc(CATS[k].n)+'<span class="n">'+lista.length+(lista.length===1?' opción':' opciones')+'</span>'+ic('i-abajo').replace('class="ic"','class="ic abre"')+'</summary>'+
+    h+='<details'+(k===st.catAbierta?' open':'')+'><summary><span class="ico">'+ic(CATS[k].ic)+'</span>'+esc(CATS[k].n)+'<span class="n">'+lista.length+(lista.length===1?' opción':' opciones')+'</span>'+ic('i-abajo').replace('class="ic"','class="ic abre"')+'</summary>'+
       '<div class="lista-sit">'+lista.map(function(s){return botonSit(s)}).join('')+'</div></details>';
   });
   h+='</div>'+noEncuentro().replace('class="no-encuentro"','class="no-encuentro" style="margin-top:1.1rem"')+'</div><p class="nota"><b>Nota</b>15/12/2026: el problema se elige una sola vez, en el inicio (buscador o frecuentes), y el asistente abre con el problema ya elegido. Esta pantalla sólo aparece si el vecino toca «Ver todos los problemas»: muestra la lista completa por tema, sin repetir el buscador ni los frecuentes.</p>'+
@@ -1389,7 +1389,7 @@ function enlazar(){
   if(q){ q.addEventListener('input',buscar); if(q.value) buscar(); }
   document.querySelectorAll('[data-ejemplo]').forEach(function(b){b.onclick=function(){var q=$('#q'); q.value=b.dataset.ejemplo; buscar(); q.focus()}});
   document.querySelectorAll('[data-sit]').forEach(function(b){b.addEventListener('click',function(){elegir(b.dataset.sit)})});
-  var cs=$('#cambiarSit'); if(cs) cs.onclick=function(){st.sit=null; st.sitOrig=null; st.resp={}; st.riesgo=null; st.coinc=null; pintar()};
+  var cs=$('#cambiarSit'); if(cs) cs.onclick=function(){var pv=sit(st.sitOrig||st.sit); st.catAbierta=pv?pv.cat:null; st.sit=null; st.sitOrig=null; st.resp={}; st.riesgo=null; st.coinc=null; pintar()};
   document.querySelectorAll('[data-riesgo]').forEach(function(b){b.onclick=function(){
     var v=b.dataset.riesgo;
     if(v==='si'){st.riesgo='si'; pintar(); anunciar('Llamá a los teléfonos de emergencia.'); return}
@@ -1651,6 +1651,8 @@ $('#atras').onclick=function(){
     $('#borradorDescartar').onclick=function(){ borrarBorrador(); $('#borrador').hidden=true; pintar() };
   }
   if(pre && sit(pre)){ elegir(pre); history.replaceState(null,'',location.pathname); return }
+  /* llegó con una categoría pedida (?reportar=HU o ?cat=HU): se abre esa categoría */
+  var cp=q.get('cat')||q.get('reportar'); if(cp && CATS[cp]) st.catAbierta=cp;
   pintar(false);
 })();
 </script>
