@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="es-AR">
 <head>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#163C68">
 <meta name="robots" content="noindex, nofollow">
 <script>try{if(sessionStorage.getItem('mi3f_sesion')!=='1') location.replace('mis-reportes.html?ir=nuevo')}catch(e){}</script>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
@@ -644,12 +648,6 @@ nav.secc li.ayuda{margin-left:auto}
 <symbol id="i-candado" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></symbol>
 </defs></svg>
 
-<div class="prueba" role="region" aria-label="Prototipo">
-  <div class="in">
-    <span><b>Prototipo</b> Asistente de nuevo reporte. Los números de reporte y las coincidencias son de ejemplo. El mapa y las direcciones son reales (OpenStreetMap).</span>
-    <label>Simular ubicación <select id="simUbi"><option value="real">Real (GPS del dispositivo)</option><option value="ok">Simulada precisa</option><option value="impreciso">Simulada imprecisa (150 m)</option><option value="denegado">Simular sin permiso</option></select></label><label>Simular envío <select id="simEnvio"><option value="ok">Sale bien</option><option value="red">Sin conexión</option><option value="sesion">Sesión vencida</option><option value="foto">Falla una foto</option></select></label><button type="button" id="verNotas" aria-pressed="true">Notas de diseño</button>
-  </div>
-</div>
 
 <header class="top">
   <div class="in">
@@ -657,7 +655,7 @@ nav.secc li.ayuda{margin-left:auto}
       <a class="mr-marca" href="mis-reportes.html#inicio"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAWj0lEQVR42u2deZTV1ZXvP/uc3x2rqGIokFkZVISgohji1JiIT41Go6aws0xH4tAmWdrJazvGrO62rHR30mk1g0+7NS+rk3Q0GohJ7E5rjFNQEYkiCgYQRZmRsSio4Q6/c3b/8bu3KBSq7qVuUdjUWessblVdfsM+e/zuvc8RShkNDYblU4R5sx0A9fdUY8zZKJ9AOQ30aKAOSHJkjAywA896rPkjxjyDzTzPg1/ZHdGn3jJ5stLY6Lu7kHR7q/q5di/h75+KuC+gcglGJmACUAV1oD76fCQMERADYqN/fR5U30X1t3h+zCNfXvIB2h3EAggNDUJjo+fy747HJv8e5CpiyRhhrnBTHIggKtFTHUlDFRUFVQSDiQlBHPIZDzxMvrWR3/zNKhoaDI2NCuyXO+0BVc78+TB/vnLFPdcTxOcSS56Oy1lcPsR7EATBIEhJkvS/UA46aACCd4rPO1BLPDkV7NVMurCF+76+qBNNtQQJaDDQ6JnZEDDsqPuIJa4lnwV1YSRzRySxyxINUIfYgFgS8tmfsSd3Pb/7SrYgDb6LBWgw0KjU35VEk78knvok2dYQ1B55KqYCKgpxJKoC8u3PEA8vi4x0gcH3swBC/VwT/d+tvyGWvphsSx6RWD8xe7QOeRLVMbKtT1MXv5ARm1xnm2A6eTuGebMdbsvdxKr6iV85jylGtiVPoupctmV+SGOj72D0DgkouktX/GA2QfoX5DMhaNBPvYqOkHg6INf2BX71Vz8p0lygwdAALB88BGeWYewwXKgF694/KmkTTEzxfhdxncrDN26G28VQPyXy9UO9lXjqKFzO9xO/l6I3l1PiycFk3d+BKPVTCp7NJf9vJNa/iZEq1NPv8fSmiyqAZHDBZB790pqI063/CxJV1ai6fuL3cvCGOuLJFCY3pwg3GF4fuIggeSph1iMHiI77R6VkwBPEhTD3BrGm6YbXaqYgMhWfk37df0hkwOBygjCZfM3JBjFnYeMJvPf9MMMhc4gcNm5Re3YAnFz4pfZT5tCZ4kgadJoBPS7C8fuN7yFVRJG3OTEABoM7EFzdP3qF/FpYADcwAOJo4ZeHyATI/oBwLY0F5LBmlHKeTgGJB6DSm4QWEcREWRtVxatGi+91bwpTBIxgRDBGOkyS97rvC6mgGoD4w1BiBUSx4vAqaEnMrBJEOd1OxKgA0Y0xiEDoPJrNQy6MCG4E4gESDzDxgMAKqtH3fC6MZt5FzxKzkIhhYxZUcR5iJsegWBtN+RROBSN6WFlW9QEuVwVBFsR14VQW6O2ViiGeRe4NQ4draYfQYwYkOW5sHZOPqePkY4YybvRgxg2pZvCAFIlUjJg1eIV83pFpy7G5uY3VW3fzxuotLH57C6+v3Ub7zhYILCadJGGEL41cyBeOfpG4Ku1hgDX+8HBqFEINeHz7FG5589NkMdGidMuwn7pzJTY4Hp/Xg/GEpEB4l81DW454bZpzThzDRTMm8vGpY5g0ajAxe3Dx3Ttbd/P4K+/w4DN/YuHSdRFHJWu5YNCfuP+kBxlbvQtyh1n0koRvLT+Xv11xBUG8hVDNAZDRQHDhmh4tgLUGlwuhNcu4o+u49vwT+czMEzh+5KB9vue8RmGGFDLZcgCpLOj+zmqsOJ5Y/C6NP1/AwiXvQHIogxN7+MUp/86sujfJ5+xhIQnOCyYGLzeN4vSFX8MEWfx+TezeBQgODtATrBHcrlaOGlbL1645h2svOJGB6QQAvmBAjRGk8N1u2VQ+8KHjOtYI5586jvNOHce/zFtEw4+fYmcuzSUvf5n/mn4v5w5bhcsJto9tggpYlEAKNqGExzEFvit5igjiPa65javOP5HF/3YNN19+GgPTiciYqmJECKzBiPRIOxSvIyI4r4gqt9bP4Nff/CzVQY52l+czr17Hm3vqsFYPwG19bR26nqZst9J5jPPcd/NFPPD1Sxg1qCrydpQOovfGsCaq/cqHnk9OH8+8htkkfIZd+RRzXv8cISYCew8Ph7QkAxxJQGc3tJspAr49y/e+fB43fHIaoXN41QKXHpoXiwWGfOi44JRx/MN150H7Nl5qmsSP1s6IMn5qDpPSoFImpUuAiODzjrqhNcz5xFScV6zpPY7vagTWEjrPzZefxkdPHIfJNHPn2lm052MY4/tcCrTkwlswHUW1pUwR2jJ5tu9pw/ShuEsBNDEi3HrlmXjaWd1yFI9tOR4JODykoESamtKvpwSBoW1nC3c/ujiSiD5EsI2NtOcF08cz/pihSHueX289qc9jAo+UhSqUxSrOeUxNinseWcTr724lMAbnS7uZVyV0ntB5nN87Q+dxBSNerj3w3pOKWc498Rg038ri3WOjmEC6V0NeBaem4tPElFVtQ8HFSnKLy3JDFUWsEObyfPWHT5VM9M4uZWAN1uydgTXYghEvV6KK355+wmiwIesztaxvrym8lXSpHUyg2ITHxis0Y554wrFy1xBuX3U+EmTx2r0rGuzzcylSEHrsgBR/WLCKB/+wnKvOmYzzHmvMPoRXLRhpGxHirU1NvLp6CyvWbWfde7vY3ZbDGmFM3QBmTB7FRTOOJR0Poki4RMNe/N7EYTUQGFrzMbZkqxg/oAk9ABbmVTCBsnjXKH689kw25qpKhsK7s0t7XMCipqNpCVNIkOs6LincMIg+lQfvqnokFePW//8Un/roRNKJIAqUBLyP3FJEWLOlmZ8/+yd+/cJKlq7ZRq41A86/D/FQQDju6Doe+PsrOO3YER1RdKntPQPTCQgAL+xxVZ3+qh9E4I2yPVvF+YuuZ0frULAVBJNEweaQIIuqdEHTIsf7g0NDvVdsKsaG9du57YHn+P5fzupkHIW123bzzw8t4MEnl7KnuQ3iQQQt16Q6XrWzqyZGWLVmK3Pu+E8W33sdicAU16XEiLmzEexa79tAWd5Ux45sDbH0zop7TF5NgfglutQHfaPQY2vT3D1vIaMGVXP1eVNpy4XMfW4Fdzy0gO1bm6EmRTCoqpCEUZzbP3nEgalN89bGJjbsaGHi8NoI0uhmBYqLuLMtC6FC3FNjW9/31w+OUBXB49T2OXwR7BO1lWkAHUA84JZ7Hufbv1hAznlat++BqgR2cBU+9IShK82vd0oyHlCTipUcxKgqirB8w07IOqqrsoxKtIDvHtdVBVHto2BmL82DSoR8tiZNU0smQkkHVeG94kK/n0zZB3v5ij+GW3ZxxWfPYFht+gNGvSvVI8CLr68BH2NCqonR6d3RAnRD2ShpqBXR/j25SsEL6llK0jmH2CgD5PbD8WIkUkEt2cgId7aRTiEwXHHxKdz9pfNRVYyYkrhfxNDUkuGZ11dDPM3pA5dgY54wawjEd2kL1AU46yqQElfEhFFcUvK1KiUB7yPIgfSLZvJIYPnY1LEcVVuFmihaTMRjjB85kAtPm8ifTR3byScqJfmhBFb42dPL2LJxFzKgjj8f8WpJ3J80IcMTOzCxXI9tgMewtX0QahRsvuwF7dUuGCOg+ZDRQ2uY2zCbj00a2c0CSkmoajHn0NyW465fPI/Ea5g+8F3OHroWDQ+cmLGiEMLptZtYdd63kR7WVgiQx/LK7qO5fsllrGsfgth8WYsaUG4kVs4DGoNvy/KP37iMj00aSej8PuhpRwqyI2tWOiQSCyy3/Ogp1m3YDulhNEz8PcYoLjTdQgBWlAGBq5DoO84b+Rb35n/DxS9dj1hfAsLTORLuRcTShY5ETZozJ42KgqtOdT/l7JawjwtZIP6Pf/86P3xkASSH85nhi7ho1JuFtKQvGaysjN8vkBFOrt1MMtFKxsUQ0ZLZOcAVVsNr5Vcg9KRqElSnExgjPa7/LUbZv3xuOTd8+xEkUc2x1eu458T/xDspKykkFXxNIx4B4urJ+EJEXIoEOHq5H6BQ81uJpI3zHmOEf/vvxdR/5d/RVACa5JbjnuaomhbC0GD6OBVzMHcvLyFzsLNChV+qyqyTx3HD1ecQtuSAFr6x9DKe3TiOeMLh+jopfxC0MR+eHsOoxOXYUYO576sX89PbZhNoyLZMwBUvfYEVzUOxweFYGdG1uJRdllLWFAjDkHw+rJjRU1XyzvH5WSfy8D9dRUxbacrFuerl2WS97ePKiPJpZHpPGhUTM7Q2tbJ2WzMikAtdR1asc3asnESMiBCzlnzouHzGcdz1lUsgs4MlTRP5/ltnYOKHtjJCOqO6B2UDevnhVJVvPfgcofckYkFHVqxzdswU8su+DE8sFkSVETd9egafOP0EJLODu96Zyfa2NLabyogIAZGKzNALDkO7t7S6WKF0vvRhmTDzRsTURUX7lU1pqyqSiLHqrc3816JVbNzZwuqNO1n27haWvP0ey97ZwuYdezDWMHhAqiPRX2pGTIlii2NH1/GT3/2RlvxgxqR3MGPYBlxoDli+LgImAGN7Pq1RTFK5960ZPL35BGyQK8Gj1wgnUL+r1zfkUO8xVQleW7mJ115bA8bsK7fWkk4nOHPyaG67bhZnTRnbATV0Xy1n8KqcMXkMM046hoWLNvOrzR/hpokv7dclLXbC7c7HeXXH8Ihbtacup+GJLcdzx1tnI7F2vD+MsKDOAZRJxzFViY5a+iIQoyhtTnly0VvMX7yaR++cwwUfPRbvPaYESNp7xVjhsrOm8OJL77B490g2tlYzKt2Cd/s2cRQzYi9vH86sZ2+EWLbnaKgKeAuxDGWl8fbC0ZX11w9IKKcHTBcKEBuYJtfcxs3/+jjnnjKewJqSXqeorj42aTQkhD3tKVbsGc6oAW+jbv9wm4hiTA5jeo6GRiX3ilOzt1OjVG9Jfc+NsEiUaOlJtKtAPnRIOsGb7+1izY49iJQGXRRvO3bEIKqrE5AXVrcP7NYd9UhlZqG+iL5IyBgTbRaomSwEBpuMR411BylN6qPqO3MQbmBNMs6gZIyWXZ4d2djehI90F7H2YbzQk0hYjOAzORJWOPUjYzh6xGBccyuaDwkCW7Y7JQgm9IyoSTNqUHXH78phBhsY0MOlQrrXjLBijEEzOSaMGMQj3/ocJ00YQUsmxwNPvk7D/U+wdcsuqE0TBDaSCK9dVssLQixuyW5v5tNXnkkyHuCcx5bRW5Z3jlw2DxIQt/kPzQKU3yFDVE0gzvOzhis5acIInPNUJ+N88VOn8fJPbuKG2WeQFgi378a3Z1EU+74ArPNUlOymnUybNo7b/uKcyA01UpY72NSSZUcmB1YYkciV4JDoYTHLlgATGNz2PXzxczM5ffJY8qEjFlhUI8h4bF0t933tcv76szN54PdLePTFlbzxznu43W17iVK0nAUdnK5JcWX9mdxx4ycZNCBVVnmiFsrm12zaQbYlB4kUx6R3lpQbPjxUkHpQU5IRNiL49hzDRg/mH6+ZFVXIFdSESNSiVKwLPW70EL55zSwar5nFynXbWPL2Zlav3camnXtozuaxIowYkOK4ccP4+LTxTBg5pFO1Q+m6v/jYL63cABllcG0Lx1dvA79vxdyBDXHfgnZB2Ya3Lcsdf1vPkJp0pKffFywZiWp/ithOYA0njB3KCWOHdhNQ+Q7IuezeMeB3C1cgJsmpNesZlm7H5w+3TvoeGmFrDK65lY+fNZnP/59p3RpJI4Kx0pF4LwJtsh/9bYyUFPXuLwoWgSVvb+aPy95FE4O4ePhKsEQL8KFQQV6jHGY3KsiHIclUnB/cdNG+EVCJG3YUy9QrDnkbw10PzSff6hk4ZA/1o9+APF0TXw8TFVRqk561Bm3JcOmsk5k6fnihdLBvM09FCXx+2VrmPvEKJIdw9ZgljKhpxTnzoVA/JecDJJJ3jj9m6D7qpK9G0U3d057jhm/PJXQBdVXN3Dr5eTQviOghqYioYBzgu5xeHSQCfvvsUnynZEifEN9rh1q7+psPs2L1BjRWy51TH2N4VSve0a3u1xLe+VDN6FlVupzegUkleXXpOv78tp/Tls0TWFPokD900hC6qDTFA5+//SF+/eTLEB/JdeMWcPWxy3DZ7qviKO4LVsJ7H4ppSo0KvXfY2hS/fPwVTr/2bp5ftqZjH4fQ+V5TS1qoCdKCS7t+WzPn/9X9/Oy3L0JqFBeOWMK9Mx7D5QxGfK8n0Ss9y9qqwIUOO7CKpW9vYuYX/5Wb7voNG7Y2R3tEFCrfiovRE8FQjVRN6KKKM2sMYoT/eGwxp8/5Lk8vWgmJkVw66hUemfkIMV9otigBSOmoHertWqhS5sHsmOVCh0kn8arc8+CzPPT7V5lz8Ue5+qLpTB0/nKCTu+m9dlQ8SIf4yz79AUWyaaft46yJJMsg5J3nsQUr+O6Df+C5V1ZBvBpJDuYbk57in055BsJInYrpPhcS4CEBy5tHgAswsUzUWE1fbuzxZ19fibXH48PyN2wKbLRTVksGW53izJPHcenZU/j4tAkcP3Yo6cTBHcDRls2zdPVm/vvFFfzq2aUsf3MjWCGoqmJyegf/PO1JLhy9mlzWFgyyliBVQgbLwu2jmbPwUt7LpsCEFeqROQgZl0Dw4ZoeLUAxJWhNZAdoy0LoIJVg/MjBnDBhOFNG1TFmTB2jB1YzqLaKqqoE8XgQ7bblPJlMnubmVjY1tbB6/TbeWLOV11Zt5N0N2yGbh0QMk0ogorhQmFC9k7p4lp3ZFFZK498iBtgSxlnfWgvGgwn70CGt4AIcaLdEcmFht0TfsdEHsQACC4U+4gKECrk8FHvKrEA8BokYgdlPvZAPwJuy62+Kfbxiww6JoC+LSAsLEKDeF9BQ7QlLaKFXrCPASARIMhbpfNnbPY8W9X1hD7mYQeKp6GRAIkMeBXue0O8PEMwjRnsQR0gPapkrjob6AJH23hDFiGu1xIJi33WH9fu//+Hf5D3C3JV2g7IhUgf0j0MpAJFb+F4AfgVwCRXZsqJ/lHWWjOryAM8ivAPUoP072B+yDS69B1gUkMi9SE63Y2wd6rX/FI1Dof+NweV2o8Hzhmfu3gLMx8Y0OkWpf/SyB+qxMQVZwILvrAsKa/JT1F+Bav8hPoemj0zw/qfFfIDQVP0EYfZP2JhEp2T3j17kfkM+s5rYgEcBMdTPMyxvzAGNiBHoP8ynV/W/sQL+H5jfmGFmQwG6rK+3zJvnOOv/PkaQupB8u0Ok/0C3Sh9dFSQtYXY+swZ8AoDGRh/p/HmTFVRw5kuEue2YwEThaf+omOox1uDzzQR6HY2NnsZ9kvKNnvrZhoV3rcWFc6ItrIz2q6NKAW8mUj0udy3zv/c29XNt8VjzvWpm+XJlZkPAC995k9HT1xPEP10AXvqPt+0J54uAjVtc/sss+P5/MLMh4LEb3d4uyc5j7XzPzIaA57+zmNGnrcHaSzHG4n2ISP8ilEf8EBNYjBV89gZe+N79zGwImN8Y0m2JzMyZAfPnh5z11VlI7EfY2NGE7T7aOrffOHfj5zhEhSBlcPmNuPAvefF7j3UcG8/7+4T3N9au9dTPtfzu5tUcdfLDBGYoYqdhYwZ10eruLU+UI57kUS7FISIE8aiCwIcPYbJX8sIPFr9f7ZReJFZ0TwHOvPkcjNwCeiE2AerAh1Fjl4o/Yo8kFGOQQte3ywE8ifIvvHDnUx+g4cFV6anA7VK02pzx1ekY8xmQ81A/GRsk6dBKeuQcjB11FYILs4isAHkS9BFeuGsRAA0Nhsbbtbvdm0pXH/X1lnlz/d4LNhjOapmE4SM4jkP0KFSTRwj9s4hsQd3buGAZo9et2MvlKtTPNl1xfefxP5hqB7/yMz/RAAAAAElFTkSuQmCC" alt=""><span>Mis <b>Reportes</b></span></a>
     </div>
     <div class="sesion">
-      <div class="notif"><a class="campana" href="mis-reportes.html#inicio" aria-label="Notificaciones: 4 sin ver"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span class="badge">4</span></a></div>
+      <div class="notif"><a class="campana" href="mis-reportes.html#inicio" aria-label="Notificaciones: 4 sin ver"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span class="badge" id="notifN">4</span></a></div>
       <a class="yo" href="mis-reportes.html#cuenta"><span class="quien"><b>Vecino de prueba</b><span>Mi cuenta</span></span><span class="av" aria-hidden="true">VP</span><span class="sr">Mi cuenta</span></a>
       <a class="salir" href="index.html" onclick="try{sessionStorage.removeItem('mi3f_sesion')}catch(e){}"><svg class="ic" aria-hidden="true"><use href="#i-salir"/></svg><span>Salir</span></a>
     </div>
@@ -1406,8 +1404,8 @@ function enlazar(){
   var cm=$('#confMover'); if(cm) cm.onclick=function(){st.loc.conf=false; pintar(false); $('#mapa').scrollIntoView({block:'center'}); anunciar('Tocá el mapa donde está el problema.')};
   var lc=$('#loc'); if(lc) lc.onchange=function(){st.loc.loc=lc.value; geocodificar()};
   var mu=$('#miUbi'); if(mu) mu.onclick=function(){
-    var modo=($('#simUbi')||{}).value||'ok'; st.loc.gps=modo; st.loc.conf=false; errores={};
-    if(modo==='real'){ ubicacionReal(); return }
+    ubicacionReal(); return;
+    var modo='ok';
     if(modo!=='denegado'){ st.loc.calle='Valentín Gómez'; st.loc.altura='3850'; st.loc.loc='Caseros'; st.loc.lat=-34.60495; st.loc.lng=-58.5628; st.loc.marcado=true; st.loc.sinNum=false; st.loc.geo='ok' }
     pintar(false); $('#miUbi').focus();
     anunciar(modo==='denegado'?'No pudimos usar tu ubicación. Escribí la dirección o tocá el mapa.':modo==='impreciso'?'Tu ubicación no es muy precisa. Mové el punto hasta donde está el problema.':'Usamos tu ubicación. Confirmá el punto en el mapa.');
@@ -1421,7 +1419,7 @@ function enlazar(){
   if(ri) ri.onclick=function(){st.recol='si'; st.vista=''; $('#seguir').onclick()};
   if(rf) rf.onclick=function(){st.recol='fuera'; pintar(false); var a=document.querySelector('.aviso.ok'); if(a) a.scrollIntoView({block:'center'}); anunciar('No hace falta que lo reportes.')};
   var ns=$('#noSeguro'); if(ns) ns.onclick=function(){st.coinc='duda'; st.vista=''; ir(siguientePaso(3))};
-  var rg=$('#reingresar'); if(rg) rg.onclick=function(){st.envio=null; pintar(false); anunciar('Volviste a ingresar. Ya podés enviar el reporte.')};
+  var rg=$('#reingresar'); if(rg) rg.onclick=function(){st.envio=null; guardar(); location.href='mis-reportes.html?ir=nuevo'};
   var sf=$('#sinFoto'); if(sf) sf.onclick=function(){st.fotos=st.fotos.filter(function(f){return !(f&&f.est==='error')}); st.envio=null; enviar(true)};
   document.querySelectorAll('[data-fotos]').forEach(function(inp){inp.onchange=function(){
     var dest=inp.dataset.fotos==='aporte'?st.aporte.fotos:st.fotos, malas=[];
@@ -1453,12 +1451,15 @@ function enlazar(){
 }
 
 function simularSubida(o){
-  var t=setInterval(function(){ o.p=Math.min(100,(o.p||10)+30); if(o.p>=100){o.est='ok'; clearInterval(t)} if(st.paso===4||st.vista==='aporte'){var y=window.scrollY; pintar(false); window.scrollTo(0,y)} },450);
+  if(o.u && !o.chk){ o.chk=1; var im=new Image(); im.onerror=function(){o.est='error'; o.p=0; if(st.paso===4||st.vista==='aporte'){var y=window.scrollY; pintar(false); window.scrollTo(0,y)}}; im.src=o.u }
+  var t=setInterval(function(){ if(o.est==='error'){clearInterval(t); return} if(!navigator.onLine){o.est='error'; clearInterval(t)} else { o.p=Math.min(100,(o.p||10)+30); if(o.p>=100){o.est='ok'; clearInterval(t)} } if(st.paso===4||st.vista==='aporte'){var y=window.scrollY; pintar(false); window.scrollTo(0,y)} },450);
 }
 function enviar(sinFallo){
   st.envio='enviando'; pintar(false);
   setTimeout(function(){
-    var sim=($('#simEnvio')||{}).value||'ok';
+    /* sin simuladores: falla si no hay conexión, si la sesión se cerró o si una foto no se pudo subir */
+    var ses=true; try{ses=sessionStorage.getItem('mi3f_sesion')==='1'}catch(e){}
+    var sim=!navigator.onLine?'red':!ses?'sesion':st.fotos.some(function(f){return f&&f.est==='error'})?'foto':'ok';
     if(!sinFallo && sim!=='ok'){ st.envio=sim; pintar(false); window.scrollTo(0,0); var a=document.querySelector('.aviso.err'); anunciar(a?a.textContent:'No se pudo enviar.'); return }
     st.envio=null; borrarBorrador(); st.fin=proximoNumero(); avisarPanel(false); pintar();
   },900);
@@ -1542,7 +1543,7 @@ function montarMapas(){
 }
 function montarMapaDonde(el){
   var Lc=st.loc, centro=Lc.lat!=null?[Lc.lat,Lc.lng]:(LOC_LL[Lc.loc]||LOC_LL.Caseros);
-  MAPA=L.map(el,{scrollWheelZoom:false,minZoom:12,maxZoom:19}).setView(Lc.view&&Lc.view.c||centro, Lc.view&&Lc.view.z||(Lc.lat!=null?17:15));
+  MAPA=L.map(el,{scrollWheelZoom:true,wheelPxPerZoomLevel:90,zoomSnap:0.25,zoomDelta:0.5,minZoom:12,maxZoom:19}).setView(Lc.view&&Lc.view.c||centro, Lc.view&&Lc.view.z||(Lc.lat!=null?17:15));
   L.tileLayer(OSM,{maxZoom:19,attribution:OSM_AT}).addTo(MAPA); MAPA.attributionControl.setPrefix(false);
   if(Lc.marcado&&Lc.lat!=null){
     if(Lc.gps==='impreciso'&&!Lc.conf) L.circle([Lc.lat,Lc.lng],{radius:150,color:'#F69321',weight:2,fillColor:'#F69321',fillOpacity:.12,interactive:false}).addTo(MAPA);
@@ -1609,6 +1610,7 @@ function ubicacionReal(){
 }
 function ir(n){st.paso=n; st.vista=''; errores={}; guardar(); pintar(); window.scrollTo(0,0)}
 
+window.addEventListener('online',function(){ if(st.envio==='red'){ st.envio=null; pintar(false); anunciar('Volvió la conexión. Ya podés enviar el reporte.') } });
 $('#seguir').onclick=function(){
   if(st.vista==='aporte'){ st.aporte.texto=($('#aporteTx')||{}).value||''; borrarBorrador(); avisarPanel(true); st.vista='aporteOk'; pintar(); return }
   if(st.paso===1){ if(!st.sit) return; if(!validar()){ pintar(false); var e1=document.querySelector('.pregunta[aria-describedby] input, [aria-invalid="true"]'); if(e1) e1.focus(); anunciar('Respondé las preguntas marcadas.'); return } if(st.resumen){ st.resumen=false; ir(4); return } ir(siguientePaso(1)); return }
@@ -1634,11 +1636,6 @@ $('#atras').onclick=function(){
   ir(anteriorPaso(st.paso));
 };
 
-/* Notas de diseño */
-(function(){var v=null; try{v=localStorage.getItem('mi3f_notas')}catch(e){} if(v==='0') document.body.classList.remove('con-notas'); if(v==='1') document.body.classList.add('con-notas'); $('#verNotas').setAttribute('aria-pressed',String(document.body.classList.contains('con-notas')))})();
-$('#verNotas').onclick=function(){
-  var on=document.body.classList.toggle('con-notas'); this.setAttribute('aria-pressed', String(on)); try{localStorage.setItem('mi3f_notas',on?'1':'0')}catch(e){}
-};
 
 /* ============================================================ ARRANQUE
    ?sit=hu-acum abre con la situación elegida. También acepta lo que hoy
@@ -1657,5 +1654,6 @@ $('#verNotas').onclick=function(){
   pintar(false);
 })();
 </script>
+<script>(function(){try{var n=localStorage.getItem("mi3f_notif_n"),b=document.getElementById("notifN");if(n!==null&&b){n=+n;b.textContent=n;b.hidden=!n;b.parentNode.setAttribute("aria-label",n?"Notificaciones: "+n+" sin ver":"Notificaciones")}}catch(e){}})();</script>
 </body>
 </html>

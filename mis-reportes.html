@@ -587,6 +587,10 @@ aside.tuyo dt,.datos dt,.tres dt{letter-spacing:.08em}
 .pn-lista .pt{width:.55rem;height:.55rem;border-radius:999px;margin-top:.45rem;flex:0 0 auto;background:var(--inf-osc)}
 .pn-lista .pt.nar{background:var(--nar)}
 .pn-lista .pt.leida{background:transparent;border:1.5px solid var(--n500)}
+.pn-lista .pt.nar.leida{background:transparent;border-color:var(--nar)}
+.pn-lista li.leido b{font-weight:500;color:var(--n700)}
+.pn-ok{font-size:.85rem;color:var(--n700)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pn-lista b{display:block;font-size:.92rem;font-weight:600;line-height:1.3}
 .pn-lista small{display:block;color:var(--n700);margin-top:.15rem}
 .pn-pie{padding:.75rem 1rem;border-top:1px solid var(--linea);background:#FAFBFC}
@@ -2024,7 +2028,8 @@ function vAyuda(){
 
 /* ============================================================ NOTIFICACIONES (15/12/2026)
    Lo que necesita respuesta y los últimos movimientos de tus reportes, en la campana. */
-var NOTIF_LEIDAS={};
+var NOTIF_LEIDAS={}; try{NOTIF_LEIDAS=JSON.parse(localStorage.getItem('mi3f_notif_leidas')||'{}')||{}}catch(e){}
+function guardarLeidas(){try{localStorage.setItem('mi3f_notif_leidas',JSON.stringify(NOTIF_LEIDAS))}catch(e){}}
 function notificaciones(){
   var at=atencion().map(function(r){return {id:'a-'+r.n, r:r, nar:true,
       t:r.aten==='confirmar'?'¿Se resolvió «'+r.tipo+'»?':'Te pedimos un dato sobre «'+r.tipo+'»',
@@ -2034,20 +2039,21 @@ function notificaciones(){
       t:'«'+x.r.tipo+'» '+(x.r.est==='resuelto'?'se resolvió':'ahora está '+EST[x.r.est].n.toLowerCase()), d:x.e.t+' · '+hace(x.e.f)}});
   return {at:at, mov:mov};
 }
-function contarNotif(){var n=notificaciones(); return n.at.length+n.mov.filter(function(x){return !NOTIF_LEIDAS[x.id]}).length}
+function contarNotif(){var n=notificaciones(); return n.at.concat(n.mov).filter(function(x){return !NOTIF_LEIDAS[x.id]}).length}
 function pintarNotif(){
   var n=notificaciones(), p=$('#panelNotif');
-  function item(x){return '<li><a href="#reporte/'+slug(x.r.n)+'"><span class="pt'+(x.nar?' nar':'')+(!x.nar&&NOTIF_LEIDAS[x.id]?' leida':'')+'" aria-hidden="true"></span><span><b>'+esc(x.t)+'</b><small>'+esc(x.d)+' · N.º '+x.r.n+'</small></span></a></li>'}
-  var h='<div class="pn-cab"><b>Notificaciones</b>'+(n.mov.length?'<button type="button" class="link" id="leerTodo">Marcar como leídas</button>':'')+'</div>';
+  function item(x){var l=!!NOTIF_LEIDAS[x.id]; return '<li'+(l?' class="leido"':'')+'><a href="#reporte/'+slug(x.r.n)+'" data-nid="'+x.id+'"><span class="pt'+(x.nar?' nar':'')+(l?' leida':'')+'" aria-hidden="true"></span><span><b>'+esc(x.t)+'</b><small>'+esc(x.d)+' · N.º '+x.r.n+'</small></span>'+(l?'':'<span class="vh">Sin leer</span>')+'</a></li>'}
+  var sinLeer=contarNotif();
+  var h='<div class="pn-cab"><b>Notificaciones</b>'+(sinLeer?'<button type="button" class="link" id="leerTodo">Marcar como leídas</button>':(n.at.length||n.mov.length?'<span class="pn-ok">Todo leído</span>':''))+'</div>';
   if(!n.at.length&&!n.mov.length) h+='<p class="pn-vacio">No tenés novedades. Te avisamos acá y por correo cuando cambie algo.</p>';
   if(n.at.length) h+='<p class="pn-sec">Necesitan tu respuesta</p><ul class="pn-lista">'+n.at.map(item).join('')+'</ul>';
   if(n.mov.length) h+='<p class="pn-sec">Movimientos</p><ul class="pn-lista">'+n.mov.map(item).join('')+'</ul>';
   h+='<div class="pn-pie"><a href="#reportes">Ver todos tus reportes</a></div>';
   p.innerHTML=h;
-  var lt=$('#leerTodo'); if(lt) lt.onclick=function(e){e.stopPropagation(); n.mov.forEach(function(x){NOTIF_LEIDAS[x.id]=1}); pintarNotif(); badgeNotif(); anunciar('Marcamos los movimientos como leídos.')};
-  p.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){cerrarNotif()})});
+  var lt=$('#leerTodo'); if(lt) lt.onclick=function(e){e.stopPropagation(); n.at.concat(n.mov).forEach(function(x){NOTIF_LEIDAS[x.id]=1}); guardarLeidas(); pintarNotif(); badgeNotif(); var f=p.querySelector('.pn-lista a'); if(f) f.focus(); anunciar('Marcamos todas las notificaciones como leídas.')};
+  p.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){ if(a.dataset.nid){NOTIF_LEIDAS[a.dataset.nid]=1; guardarLeidas(); badgeNotif()} cerrarNotif()})});
 }
-function badgeNotif(){var c=contarNotif(), b=$('#notifN'); b.hidden=!c; b.textContent=c; $('#campana').setAttribute('aria-label', c?'Notificaciones: '+c+' sin ver':'Notificaciones')}
+function badgeNotif(){var c=contarNotif(), b=$('#notifN'); b.hidden=!c; b.textContent=c; try{localStorage.setItem('mi3f_notif_n',String(c))}catch(e){} $('#campana').setAttribute('aria-label', c?'Notificaciones: '+c+' sin ver':'Notificaciones')}
 function cerrarNotif(){$('#panelNotif').hidden=true; $('#campana').setAttribute('aria-expanded','false')}
 $('#campana').onclick=function(e){e.stopPropagation(); var p=$('#panelNotif'); if(p.hidden){pintarNotif(); p.hidden=false; this.setAttribute('aria-expanded','true')} else cerrarNotif()};
 document.addEventListener('click',function(e){var p=$('#panelNotif'); if(!p.hidden && !p.contains(e.target)) cerrarNotif()});
