@@ -297,11 +297,12 @@ main{max-width:72rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
 .mini-mapa .vos{position:absolute;width:2rem;height:2rem;margin:-1.9rem 0 0 -1rem;color:var(--err-osc)}
 .mini-mapa .vos svg{width:100%;height:100%;fill:#fff;stroke:currentColor;stroke-width:1.8}
 .mini-mapa .vos span{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:.1rem;background:#fff;border-radius:var(--r-s);padding:.05rem .35rem;font:600 .72rem/1.3 Inter,system-ui,sans-serif;color:var(--n900);white-space:nowrap}
-.mini-wrap{position:relative;max-width:44rem}
-#miniPop{position:absolute;inset:0;z-index:800;pointer-events:none}
-.cpop{position:absolute;pointer-events:auto;width:min(22rem,calc(100% - 1rem));background:#fff;border-radius:var(--r-l);box-shadow:0 12px 32px rgba(0,13,29,.25),0 0 0 1px rgba(0,13,29,.06);text-align:left}
+.mini-wrap{position:relative;max-width:44rem;isolation:isolate;overflow:hidden;border-radius:var(--r-m);margin-top:1.1rem}
+.mini-wrap .mini-mapa{margin-top:0;height:31rem}
+#miniPop{position:absolute;inset:0;z-index:500;pointer-events:none}
+.cpop{position:absolute;pointer-events:auto;width:min(20rem,calc(100% - 1rem));background:#fff;border-radius:var(--r-l);box-shadow:0 12px 32px rgba(0,13,29,.25),0 0 0 1px rgba(0,13,29,.06);text-align:left}
 .cp-fl{position:absolute;width:16px;height:16px;background:#fff;transform:translate(-50%,-50%) rotate(45deg);box-shadow:2px 2px 4px rgba(0,13,29,.08);pointer-events:none}
-.cp-media{position:relative;height:13rem;border-radius:var(--r-l) var(--r-l) 0 0;overflow:hidden;background:var(--azul-claro)}
+.cp-media{position:relative;height:11rem;border-radius:var(--r-l) var(--r-l) 0 0;overflow:hidden;background:var(--azul-claro)}
 .cp-media img{width:100%;height:100%;object-fit:cover;display:block}
 .cp-media img.cerca{transform:scale(1.6)}
 .cp-media.sin{display:grid;place-items:center;color:var(--azul)}
@@ -322,7 +323,10 @@ main{max-width:72rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
 .cp-acc{display:flex;gap:.5rem 1rem;flex-wrap:wrap;align-items:center;padding:.7rem 1rem;border-top:1px solid var(--n300)}
 .mini-mapa .mk-osm{cursor:pointer}
 .mini-mapa .mk.sel{box-shadow:0 0 0 4px rgba(246,147,33,.55);transform:scale(1.15)}
-@media(max-width:40em){.cp-media{height:11rem}}
+@media(max-width:40em){.cp-media{height:8.5rem}.cpop{width:min(17.5rem,calc(100% - 1rem))}}
+@media(min-width:60em){.mini-wrap .mini-mapa{height:30rem}}
+/* compu: tarjeta horizontal, foto a la izquierda (cambio de Alejo en el canvas, 18/12) */
+@media(min-width:48em){.cpop{width:min(38rem,calc(100% - 1rem));display:grid;grid-template-columns:16rem minmax(0,1fr);grid-template-rows:1fr auto}.cp-media{grid-column:1;grid-row:1/3;height:auto;min-height:100%;border-radius:var(--r-l) 0 0 var(--r-l)}.cp-fila{position:absolute;left:.6rem;bottom:.6rem}.cp-t{margin-top:0}}
 .mini-mapa .rotulo{position:absolute;left:.6rem;bottom:.6rem;background:rgba(255,255,255,.95);border-radius:var(--r-s);padding:.2rem .5rem;font-family:"Inter",sans-serif;font-size:.75rem;color:var(--n700)}
 .duda{margin-top:.6rem;color:var(--n700);font-size:.92rem;max-width:44rem}
 .destino{margin-top:1.1rem;max-width:44rem;padding:.9rem 1rem;border-radius:var(--r-m);border:1px solid var(--azul-suave);background:#F6FAFF;display:grid;gap:.2rem}
@@ -1647,15 +1651,25 @@ function abrirCand(i){
     (c.det?'<p class="cp-det">'+esc(c.det)+'</p>':'')+(c.vec?'<p class="cp-vec">'+ic('i-user')+(c.vec+1)+' vecinos lo ven</p>':'')+
     '</div><div class="cp-acc">'+acc+'</div></div>';
   var pop=$('#cpop'), W=box.clientWidth, H=$('#miniMapa').clientHeight, pt=MINI.latLngToContainerPoint(c._ll), pw=pop.offsetWidth, ph=pop.offsetHeight, g=24, m8=8;
-  var angosto=W<520; if(angosto && pt.y>48){ MINI.panBy([0,pt.y-40],{animate:false}); pt=MINI.latLngToContainerPoint(c._ll) }
-  var abajo=angosto||pt.y<H/2, top=abajo?pt.y+g:pt.y-g-ph, left=Math.max(m8,Math.min(W-pw-m8,pt.x-pw/2));
-  pop.style.left=left+'px'; pop.style.top=top+'px'; pop.classList.add(abajo?'abajo':'arriba');
+  /* la tarjeta queda siempre dentro del mapa: arriba, abajo o al costado del punto; si no entra, se corre el mapa */
+  var cls, top, left, lf=Math.max(pw/2+m8,Math.min(W-pw/2-m8,pt.x));
+  function cabe(){ if(pt.y-g-ph>=m8) return 'arriba'; if(pt.y+g+ph<=H-m8) return 'abajo';
+    if(W>=520 && (pt.x-g-pw>=m8 || pt.x+g+pw<=W-m8)) return pt.x-g-pw>=m8?'izq':'der'; return null }
+  cls=cabe();
+  if(!cls){ var dA=pt.y-(ph+g+m8), dB=pt.y-(H-ph-g-m8), dy=Math.abs(dA)<Math.abs(dB)?dA:dB; MINI.panBy([0,dy],{animate:false}); pt=MINI.latLngToContainerPoint(c._ll); cls=cabe()||'abajo' }
+  lf=Math.max(pw/2+m8,Math.min(W-pw/2-m8,pt.x));
+  if(cls==='arriba'){top=pt.y-g-ph; left=lf-pw/2} else if(cls==='abajo'){top=pt.y+g; left=lf-pw/2}
+  else {left=cls==='izq'?pt.x-g-pw:pt.x+g; top=pt.y-ph/2}
+  left=Math.max(m8,Math.min(W-pw-m8,left)); top=Math.max(m8,Math.min(H-ph-m8,top));
+  pop.style.left=left+'px'; pop.style.top=top+'px'; pop.classList.add(cls);
   var fl=document.createElement('span'); fl.className='cp-fl'; fl.setAttribute('aria-hidden','true');
-  fl.style.left=Math.max(18,Math.min(pw-18,pt.x-left))+'px'; fl.style.top=abajo?'0px':ph+'px'; pop.insertBefore(fl,pop.firstChild);
+  var fx=Math.max(18,Math.min(pw-18,pt.x-left)), fy=Math.max(18,Math.min(ph-18,pt.y-top));
+  if(cls==='arriba'){fl.style.left=fx+'px'; fl.style.top=ph+'px'} else if(cls==='abajo'){fl.style.left=fx+'px'; fl.style.top='0px'} else if(cls==='der'){fl.style.left='0px'; fl.style.top=fy+'px'} else {fl.style.left=pw+'px'; fl.style.top=fy+'px'}
+  pop.insertBefore(fl,pop.firstChild);
   $('#cpX').onclick=function(){ abrirCand(null) };
   pop.onkeydown=function(e){ if(e.key==='Escape') abrirCand(null) };
   pop.querySelectorAll('[data-cpmismo]').forEach(function(b){ b.onclick=function(){ var o=document.querySelector('.cand [data-mismo="'+b.dataset.cpmismo+'"]'); MINI_SEL=null; if(o) o.click() } });
-  var r=pop.getBoundingClientRect(); if(r.bottom>innerHeight||r.top<0) pop.scrollIntoView({block:'nearest',behavior:'smooth'});
+  var r=$('#miniMapa').getBoundingClientRect(); if(r.bottom>innerHeight||r.top<70) $('#miniMapa').scrollIntoView({block:'center',behavior:'smooth'});
 }
 /* Dirección -> punto en el mapa (Nominatim). Si el vecino ya confirmó el punto, no se mueve. */
 var geoT=null, geoN=0;
