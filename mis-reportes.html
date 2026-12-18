@@ -1836,7 +1836,7 @@ function haceTxt(d){return d===0?'hoy':d===1?'ayer':'hace '+d+' días'}
 function repsMuchos(o){
   if(obRep.id!==o.id) obRep={f:'abiertos',panel:false,id:o.id};
   var ab=o.reps.filter(function(r){return r.est!=='resuelto'}).length, res=o.reps.length-ab, vec=o.reps.reduce(function(a,r){return a+r.vec+(r.tambien?1:0)},0);
-  var gs=gruposObra(o,'abiertos'), top=gs.slice(0,window.matchMedia('(max-width:40em)').matches?3:5), mx=Math.max.apply(null,top.map(function(G){return G.ab}).concat([1]));
+  var gs=gruposObra(o,'abiertos'), top=gs.slice(0,3), mx=Math.max.apply(null,top.map(function(G){return G.ab}).concat([1]));
   /* versión compacta (16/12/2026): los problemas más reportados en una línea cada uno; la lista completa, en un panel aparte */
   var h='<p class="ob-rep-sum"><b>'+ab+'</b> abiertos <i>·</i> <b>'+res+'</b> resueltos <i>·</i> <b>'+vec+'</b> vecinos lo ven</p>';
   if(top.length){
