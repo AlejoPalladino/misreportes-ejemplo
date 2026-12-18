@@ -545,6 +545,9 @@ aside.tuyo dt,.datos dt,.tres dt{letter-spacing:.08em}
 .frec .ico{width:4.2rem;height:4.2rem;border-radius:999px;background:var(--azul-claro);color:var(--azul);display:grid;place-items:center;flex:0 0 auto}
 .frec .ico .ic{width:2.4rem;height:2.4rem}
 .ver-todos{display:inline-flex;align-items:center;gap:.3rem;margin-top:.9rem;font-weight:600}
+.rep-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.rep-cab .rep-nuevo{gap:.5rem;min-height:3rem;padding:0 1.25rem;font-size:1.02rem}
+@media(max-width:40em){.rep-cab{display:block}.rep-cab .rep-nuevo{margin-top:.8rem}}
 .mis-cortos{margin-top:.8rem;display:grid}
 .mis-cortos li + li{border-top:1px solid var(--linea)}
 .mis-cortos a.fila-r{display:flex;align-items:center;gap:.8rem;padding:.8rem 1rem;text-decoration:none;color:var(--n900)}
@@ -1233,7 +1236,7 @@ function resumenLista(){
 var POCOS=10;
 function hayHerr(){return mios().length>POCOS || !!LST.q || LST.f!=='todos' || LST.o!=='act'}
 function vLista(){
-  var h='<section class="vista" aria-labelledby="t1"><p class="pre">Mis Reportes</p><h1 id="t1" tabindex="-1">Mis reportes</h1>'+(contar().total?'':resumenLista());
+  var h='<section class="vista" aria-labelledby="t1"><div class="rep-cab"><div><p class="pre">Mis Reportes</p><h1 id="t1" tabindex="-1">Mis reportes</h1></div><a class="btn btn-azul rep-nuevo" href="nuevo-reporte.html">'+ic('i-plus')+'Hacer un reporte</a></div>'+(contar().total?'':resumenLista());
   if(hayHerr()){
     var abrir=LST.f!=='todos'||LST.o!=='act';
     h+='<div class="herr"><div class="busca"><label for="buscaR">Buscar por número, problema o dirección</label>'+ic('i-search')+
