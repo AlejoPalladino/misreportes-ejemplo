@@ -882,6 +882,13 @@ body.sin-sesion .sesion,body.sin-sesion nav.secc{display:none}
 .ob-top .sumado .ic{width:1rem;height:1rem}
 .ob-top-mas{margin-top:.4rem;color:var(--n700);font-size:.88rem}
 .ob-ver{margin-top:.9rem}
+.ob-todos{margin-top:.9rem;border:1px solid var(--n300);border-radius:var(--r-m);background:#fff;overflow:hidden}
+.pan-cab2{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1rem .5rem}
+.pan-cab2 h3{font-size:1.05rem;margin:0}
+.pan-cab2 .ic.arriba{transform:rotate(180deg)}
+.ob-todos .pan-f{padding:0 1rem .75rem}
+.ob-todos .pan-l{max-height:26rem;overflow-y:auto;flex:none;padding:0 1rem .5rem;overscroll-behavior:contain}
+.ob-todos .pan-l li:last-child{border-bottom:0}
 .ob-velo{position:fixed;inset:0;background:rgba(0,13,29,.45);z-index:1000}
 .ob-panel{position:fixed;top:0;right:0;bottom:0;width:min(30rem,100%);background:#fff;z-index:1001;display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(0,13,29,.22)}
 .pan-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:1.1rem 1.25rem .6rem}
@@ -1839,6 +1846,7 @@ function repsMuchos(o){
   var gs=gruposObra(o,'abiertos'), top=gs.slice(0,3), mx=Math.max.apply(null,top.map(function(G){return G.ab}).concat([1]));
   /* versión compacta (16/12/2026): los problemas más reportados en una línea cada uno; la lista completa, en un panel aparte */
   var h='<p class="ob-rep-sum"><b>'+ab+'</b> abiertos <i>·</i> <b>'+res+'</b> resueltos <i>·</i> <b>'+vec+'</b> vecinos lo ven</p>';
+  if(obRep.panel) return h+panelReps(o)+notaMuchos();
   if(top.length){
     h+='<p class="ob-top-t">Lo más reportado</p><ul class="ob-top">'+top.map(function(G){
       var abR=G.rs.filter(function(x){return x.r.est!=='resuelto'})[0];
@@ -1847,17 +1855,19 @@ function repsMuchos(o){
         (G.yo?'<span class="sumado" title="Avisaste que también lo ves">'+ic('i-check')+'<span>Sumado</span></span>':'<button type="button" class="btn btn-chico" data-obtam="'+abR.i+'" aria-label="Yo también lo veo: '+esc(G.t)+'">Yo también</button>')+'</li>'}).join('')+'</ul>';
     if(gs.length>top.length) h+='<p class="ob-top-mas">Y '+(gs.length-top.length)+(gs.length-top.length===1?' problema más':' problemas más')+' con reportes abiertos.</p>';
   }
-  h+='<button type="button" class="btn btn-chico ob-ver" data-obpanel aria-haspopup="dialog">'+ic('i-clip')+'Ver los '+o.reps.length+' reportes</button>';
-  if(obRep.panel) h+=panelReps(o);
-  return h+'<p class="nota"><b>Nota</b>Con muchos reportes, la obra no los lista todos: muestra el resumen y los problemas con más reportes abiertos (5 en compu, 3 en celular), en una línea cada uno, con «Yo también». La lista completa se abre en un panel con filtro y se recorre adentro del panel, sin alargar la página.</p>'+
+  h+='<button type="button" class="btn btn-chico ob-ver" data-obpanel aria-expanded="false" aria-controls="obTodos">'+ic('i-clip')+'Ver los '+o.reps.length+' reportes</button>';
+  return h+notaMuchos();
+}
+function notaMuchos(){
+  return '<p class="nota"><b>Nota</b>Con muchos reportes, la obra no los lista todos: muestra el resumen y los problemas con más reportes abiertos (5 en compu, 3 en celular), en una línea cada uno, con «Yo también». La lista completa se despliega en este mismo bloque, con filtro, y se recorre adentro del bloque (18/12/2026: ya no se abre de costado).</p>'+
     '<p class="nota regla"><b>Regla a definir</b>Si el área une reportes del mismo problema en la misma cuadra (propuesta: sí, como en «¿Ya lo reportaste?») y desde cuántos reportes abiertos del mismo problema se avisa a la inspección de la obra.</p>';
 }
 function panelReps(o){
   var f=obRep.f, lista=o.reps.map(function(r,i){return {i:i,r:r}}).filter(function(x){return f==='todos'||(f==='abiertos'?x.r.est!=='resuelto':x.r.est==='resuelto')})
     .sort(function(a,b){return a.r.dias-b.r.dias});
   var ab=o.reps.filter(function(r){return r.est!=='resuelto'}).length;
-  return '<div class="ob-velo" data-obcerrar></div><div class="ob-panel" role="dialog" aria-modal="true" aria-labelledby="tPan">'+
-    '<div class="pan-cab"><div><p class="pre">'+esc(o.nom)+'</p><h2 id="tPan" tabindex="-1">Reportes sobre la obra</h2></div><button type="button" class="pan-x" data-obcerrar aria-label="Cerrar">'+ic('i-x')+'</button></div>'+
+  return '<div class="ob-todos" id="obTodos" role="region" aria-labelledby="tPan">'+
+    '<div class="pan-cab2"><h3 id="tPan" tabindex="-1">Todos los reportes</h3><button type="button" class="btn btn-chico" data-obcerrar aria-expanded="true" aria-controls="obTodos">Ver menos'+ic('i-abajo').replace('class="ic"','class="ic arriba"')+'</button></div>'+
     '<div class="filtros pan-f" role="group" aria-label="Mostrar">'+[['abiertos','Abiertos',ab],['resueltos','Resueltos',o.reps.length-ab],['todos','Todos',o.reps.length]].map(function(x){
       return '<button type="button" data-obrf="'+x[0]+'" aria-pressed="'+(f===x[0])+'">'+x[1]+' <span class="c">'+x[2]+'</span></button>'}).join('')+'</div>'+
     '<ul class="pan-l">'+lista.map(function(x){var r=x.r, v=r.vec+(r.tambien?1:0);
@@ -1939,9 +1949,9 @@ function enlazarObra(o){
   function leer(){var d=$('#obDonde'), c=$('#obCom'); if(d) obForm.donde=d.value; if(c) obForm.com=c.value}
   document.querySelectorAll('input[name=obProb]').forEach(function(r){r.onchange=function(){leer(); obForm.prob=+r.value; obForm.err=''; repintar('input[name=obProb][value="'+r.value+'"]')}});
   document.querySelectorAll('[data-obrf]').forEach(function(b){b.onclick=function(){obRep.f=b.dataset.obrf; repintar('[data-obrf="'+obRep.f+'"]')}});
-  var vp=document.querySelector('[data-obpanel]'); if(vp) vp.onclick=function(){obRep.panel=true; document.body.classList.add('con-panel'); repintar('#tPan')};
-  document.querySelectorAll('[data-obcerrar]').forEach(function(b){b.onclick=function(){obRep.panel=false; document.body.classList.remove('con-panel'); repintar('[data-obpanel]')}});
-  var pn=document.querySelector('.ob-panel'); if(pn) pn.onkeydown=function(e){ if(e.key==='Escape'){ obRep.panel=false; document.body.classList.remove('con-panel'); repintar('[data-obpanel]') } };
+  var vp=document.querySelector('[data-obpanel]'); if(vp) vp.onclick=function(){obRep.panel=true; repintar('#tPan')};
+  document.querySelectorAll('[data-obcerrar]').forEach(function(b){b.onclick=function(){obRep.panel=false; repintar('[data-obpanel]')}});
+  var pn=document.querySelector('.ob-todos'); if(pn) pn.onkeydown=function(e){ if(e.key==='Escape'){ obRep.panel=false; repintar('[data-obpanel]') } };
   document.querySelectorAll('[data-obtam]').forEach(function(b){b.onclick=function(){o.reps[+b.dataset.obtam].tambien=true; anunciar('Gracias. Le avisamos al área que otro vecino también lo ve.'); repintar('#tRo')}});
   var f=$('#obFoto'); if(f) f.onclick=function(){leer(); obForm.fotos=Math.min(obForm.fotos+1,3); repintar('#obFoto'); anunciar($('#obFotoTx').textContent)};
   var e=$('#obEnviar'); if(e) e.onclick=function(){
