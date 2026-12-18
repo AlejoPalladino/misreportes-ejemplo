@@ -701,19 +701,26 @@ aside.tuyo dt,.datos dt,.tres dt{letter-spacing:.08em}
 .ob-form{margin-top:.9rem}
 .ob-form fieldset{border:0;margin:0;padding:0}
 .ob-form legend{font-weight:700;margin-bottom:.6rem}
-.ob-ops{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr))}
+.ob-ops{display:grid;gap:.75rem;grid-template-columns:minmax(0,1fr);padding:6px}
 .ob-ops label{display:flex;gap:.6rem;align-items:center;padding:.75rem .9rem;border:1.5px solid var(--n300);border-radius:var(--r-m);cursor:pointer;background:#fff;font-weight:500}
 .ob-ops label:has(input:checked){border-color:var(--azul);background:var(--azul-claro);font-weight:600}
 .ob-ops input{width:1.15rem;height:1.15rem;accent-color:var(--azul);flex:0 0 auto}
 .ob-campos{display:grid;gap:1rem;margin-top:1.1rem}
-@media(min-width:48em){.ob-campos{grid-template-columns:1fr 1fr}}
+@media(min-width:48em){.ob-campos{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;column-gap:1.25rem;row-gap:0}.ob-campos > div{display:grid;grid-template-rows:subgrid;grid-row:span 2}.ob-campos label{align-self:end}}
 .ob-campos label{display:block;font-weight:600;margin-bottom:.35rem}
 .ob-campos .hint{display:block;font-weight:400;font-size:.85rem;color:var(--n700)}
 .ob-campos input,.ob-campos textarea{width:100%;font:inherit;padding:.65rem .8rem;border:1.5px solid var(--n500);border-radius:var(--r-m);background:#fff}
-.ob-campos textarea{min-height:5.5rem;resize:vertical}
+.ob-campos textarea{height:5.5rem;min-height:5.5rem;resize:none}
 .ob-foto{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;margin-top:1rem}
 .ob-foto .small{color:var(--n700)}
-.ob-env{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin-top:1.2rem}
+.ob-env{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;justify-content:flex-end;margin-top:1.2rem}
+.ob-rep{margin-top:1.25rem}
+.ob-rep > summary{list-style:none;display:inline-flex;align-items:center;gap:10px;min-height:3.25rem;padding:0 22px;border-radius:var(--r-m);background:var(--azul);color:#fff;font-weight:600;font-size:1rem;cursor:pointer;box-shadow:0 1px 2px rgba(0,13,29,.25)}
+.ob-rep > summary::-webkit-details-marker{display:none}
+.ob-rep > summary:hover{background:var(--azul-osc)}
+.ob-rep > summary .ob-chev{width:1.2rem;height:1.2rem;stroke-width:2;transition:transform .15s}
+.ob-rep[open] > summary .ob-chev{transform:rotate(180deg)}
+.ob-rep[open] > .ob-sec{margin-top:1rem}
 .ob-err{color:var(--err-osc);font-weight:600;display:flex;gap:.4rem;align-items:center;margin-top:.6rem}
 .ob-garantia{margin-top:.9rem;padding:.8rem .9rem;border-radius:var(--r-m);background:var(--ok-claro);border:1px solid #A1E3A8;font-size:.92rem}
 .ob-garantia b{color:var(--ok-osc)}
@@ -1882,6 +1889,9 @@ function vObra(o){
   else h+='<p style="margin-top:.5rem;color:var(--n700)">Nadie reportó problemas de esta obra.</p>';
   h+='</section>';
   /* formulario */
+  /* 18/12/2026 (cambio de Alejo en el canvas): el formulario se abre con el botón «Realizá un reporte sobre la obra» */
+  var abierto=obFormAbierto||F.enviado||F.prob!=null||F.err;
+  h+='<details class="ob-rep" id="obRep"'+(abierto?' open':'')+'><summary class="ob-rep-btn">Realizá un reporte sobre la obra'+ic('i-abajo').replace('class="ic"','class="ic ob-chev"')+'</summary>';
   h+='<section class="panel ob-sec" aria-labelledby="tFo" id="obForm"><h2 id="tFo">'+(fin?'¿Algo quedó mal después de la obra?':'¿Ves algo mal en esta obra?')+'</h2>';
   if(F.enviado){
     h+='<div class="ob-ok" role="status">'+ic('i-check')+'<div><b>Recibimos tu reporte sobre la obra</b><p class="num-ok">N.º '+F.enviado+'</p><p>'+(fin?'Lo ve el área de Obras Públicas, que le pide el arreglo a la empresa por la garantía.':'Lo ve el área de Obras Públicas y la inspección de la obra.')+' Te avisamos cuando cambie de estado.</p>'+
@@ -1891,16 +1901,16 @@ function vObra(o){
       '<div class="ob-form"><fieldset'+(F.err?' aria-describedby="obErr"':'')+'><legend>¿Qué pasa?</legend><div class="ob-ops">'+probs.map(function(p,i){
         var na=o.reps.filter(function(r){return r.t===p&&r.est!=='resuelto'}).length; return '<label><input type="radio" name="obProb" value="'+i+'"'+(F.prob===i?' checked':'')+'><span>'+esc(p)+(na?'<span class="ya-n">Ya hay '+na+(na===1?' reporte abierto':' reportes abiertos')+'</span>':'')+'</span></label>'}).join('')+'</div>'+
         (F.err?'<p class="ob-err" id="obErr">'+ic('i-info')+esc(F.err)+'</p>':'')+'</fieldset>'+
-      '<div class="ob-campos"><div><label for="obDonde">¿En qué parte de la obra?<span class="hint">Opcional. Por ejemplo: «frente al 3450», «esquina con Lisandro Medina».</span></label><input id="obDonde" autocomplete="off" value="'+esc(F.donde||'')+'"></div>'+
+      '<div class="ob-campos"><div><label for="obDonde">¿En qué parte de la obra?<span class="hint">Opcional. Por ejemplo: «frente al 3450», «esquina con Lisandro Medina».</span></label><textarea id="obDonde" rows="3">'+esc(F.donde||'')+'</textarea></div>'+
         '<div><label for="obCom">Contanos más<span class="hint">Opcional.</span></label><textarea id="obCom">'+esc(F.com||'')+'</textarea></div></div>'+
       '<div class="ob-foto"><button type="button" class="btn btn-chico" id="obFoto">'+ic('i-cam')+'Agregar foto</button><span class="small" id="obFotoTx">'+(F.fotos?F.fotos+(F.fotos===1?' foto agregada.':' fotos agregadas.'):'Con una foto el área lo ve más rápido.')+'</span></div>'+
       '<div class="ob-env"><button type="button" class="btn btn-azul" id="obEnviar">'+ic('i-check')+'Enviar reporte</button></div></div>';
   }
   h+='<p class="nota"><b>Nota</b>El reporte queda atado a la obra: la categoría (Obras Públicas) y la ubicación salen de la obra, así el vecino sólo elige qué pasa. Las opciones cambian según la obra esté en curso o terminada. Aparece en Mis reportes como cualquier otro.</p>'+
-    '<p class="nota regla"><b>Regla a definir</b>Quién atiende cada caso: durante la obra, la inspección; después, Obras Públicas reclama a la empresa por la garantía. Qué pasa con un reporte que llega cuando ya venció la garantía.</p></section></section>';
+    '<p class="nota regla"><b>Regla a definir</b>Quién atiende cada caso: durante la obra, la inspección; después, Obras Públicas reclama a la empresa por la garantía. Qué pasa con un reporte que llega cuando ya venció la garantía.</p></section></details></section>';
   return h;
 }
-var MAPA_OB=null;
+var MAPA_OB=null, obFormAbierto=false;
 function montarMapaObra(o){
   if(MAPA_OB){try{MAPA_OB.remove()}catch(e){} MAPA_OB=null}
   var el=$('#mapaObra'); if(!el||!window.L||!o.ll) return;
@@ -1924,6 +1934,7 @@ function ajustarLadoObra(o){
 }
 function enlazarObra(o){
   montarMapaObra(o); ajustarLadoObra(o); window.onresize=function(){ajustarLadoObra(o)};
+  var dr=$('#obRep'); if(dr){ dr.addEventListener('toggle',function(){ obFormAbierto=dr.open }); dr.querySelector('summary').addEventListener('click',function(){ setTimeout(function(){ if(dr.open){ var f=dr.querySelector('input[name=obProb]'); if(f) f.focus({preventScroll:true}); dr.querySelector('.ob-sec').scrollIntoView({block:'nearest',behavior:'smooth'}) } },0) }) }
   function repintar(foco){var y=window.scrollY, pl=document.querySelector('.pan-l'), py=pl?pl.scrollTop:0; $('#main').innerHTML=vObra(o); enlazarObra(o); window.scrollTo(0,y); var pl2=document.querySelector('.pan-l'); if(pl2) pl2.scrollTop=py; var el=foco&&document.querySelector(foco); if(el) el.focus({preventScroll:true})}
   function leer(){var d=$('#obDonde'), c=$('#obCom'); if(d) obForm.donde=d.value; if(c) obForm.com=c.value}
   document.querySelectorAll('input[name=obProb]').forEach(function(r){r.onchange=function(){leer(); obForm.prob=+r.value; obForm.err=''; repintar('input[name=obProb][value="'+r.value+'"]')}});
