@@ -1187,7 +1187,7 @@ function vInicio(){
     '<form class="buscar-hero" action="nuevo-reporte.html" method="get" role="search"><label class="sr" for="qIni">Buscá el problema</label><div class="campo-q">'+ic('i-search')+
     '<input id="qIni" name="q" type="search" placeholder="Por ejemplo: luz rota, pozo, basura" autocomplete="off" aria-controls="resIni"></div><button class="btn btn-azul" type="submit">Buscar</button></form><div class="res-ini" id="resIni" role="region" aria-live="polite" aria-label="Resultados de la búsqueda" hidden></div>'+'</div></div>';
   if(b && b.sit && !b.fin) h+='<a class="pendiente" style="background:#fff;border-style:dashed" href="nuevo-reporte.html">'+ic('i-guardar')+'<span>Tenés un reporte sin terminar: '+esc(b.titulo||'')+'</span><span class="ver">Seguir'+ic('i-chev')+'</span></a>';
-  h+='<h2 class="sec">Lo que más se reporta</h2><div class="frecuentes">'+FREC_INI.map(function(f){
+  h+='<h2 class="sec">Elegí una opción</h2><div class="frecuentes">'+FREC_INI.map(function(f){
       return '<a class="frec" href="nuevo-reporte.html?sit='+f[0]+'"><span class="ico">'+ic(CAT_IC[f[1]])+'</span>'+esc(f[2])+'</a>';
     }).join('')+'</div><a class="ver-todos" href="nuevo-reporte.html">Ver todos los problemas'+ic('i-chev')+'</a>';
   h+='<h2 class="sec">Tus reportes</h2>';
