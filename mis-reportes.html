@@ -1599,12 +1599,12 @@ function pintarBarrio(){
   $('#bCuantos').textContent=lista.length+' lugares en la lista';
   enlazarPuntos();
 }
-/* 22/12/2026: en la compu, pasar el cursor por una obra abre su tarjeta (la misma que al hacer clic).
+/* 22/12/2026: en la compu, pasar el cursor por un punto del mapa (obra, reporte o corte) abre su tarjeta (la misma que al hacer clic).
    Se cierra al sacar el cursor del pin y de la tarjeta; con clic queda fija. */
 var hoverPop=false, hoverT=0, PUEDE_HOVER=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
 function hoverCerrarLuego(){ clearTimeout(hoverT); hoverT=setTimeout(function(){ if(hoverPop&&ptoSel){ ptoSel=null; panPop=null; hoverPop=false; pintarBarrio() } },280) }
 function enlazarPuntos(){
-  if(PUEDE_HOVER) document.querySelectorAll('[data-pto^="ob-"]').forEach(function(b){
+  if(PUEDE_HOVER) document.querySelectorAll('#ptos [data-pto]').forEach(function(b){
     b.onmouseenter=function(){ clearTimeout(hoverT); if(ptoSel===b.dataset.pto) return; if(ptoSel&&!hoverPop) return; ptoSel=b.dataset.pto; hoverPop=true; pintarBarrio() };
     b.onmouseleave=function(){ if(hoverPop) hoverCerrarLuego() };
   });
