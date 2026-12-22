@@ -626,6 +626,74 @@ nav.secc li.ayuda{margin-left:auto}
 
 /* El mapa no se monta sobre el header fijo: sus capas quedan encerradas en su propio contexto */
 .leaflet-container,.mapa-wrap{isolation:isolate}
+/* ===== 22/12/2026: foto primero + IA ===== */
+.foto-zona{margin-top:1.25rem;border:2px dashed var(--azul-suave);background:var(--azul-claro);border-radius:var(--r-l);padding:2rem 1.25rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.5rem;max-width:48rem}
+.foto-zona .fz-ic{width:4rem;height:4rem;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--azul);box-shadow:var(--sh)}
+.foto-zona .fz-ic .ic{width:2rem;height:2rem}
+.foto-zona .fz-t{font-weight:700;font-size:1.15rem;color:var(--azul-osc);margin-top:.35rem}
+.foto-zona .fz-s{color:var(--n700);font-size:.92rem;max-width:30rem}
+.foto-zona .fz-acc{display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center;margin-top:.6rem}
+.tips-ia{margin-top:1rem;max-width:48rem}
+.tips-ia .ic{color:var(--azul)}
+.ej-ia{margin-top:1.5rem;max-width:48rem}
+.ej-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.6rem;margin-top:.5rem}
+.ej-b{display:flex;flex-direction:column;gap:.35rem;padding:0;border:1px solid var(--n300);border-radius:var(--r-m);background:#fff;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.ej-b:hover{border-color:var(--azul);box-shadow:var(--sh)}
+.ej-b:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.ej-b .ej-img{display:block;aspect-ratio:1/1;overflow:hidden}
+.ej-b .ej-img img{width:100%;height:100%;object-fit:cover;display:block}
+.ej-b .ej-n{padding:0 .6rem .5rem;font-weight:600;font-size:.88rem;color:var(--azul-osc)}
+@media (max-width:40em){.ej-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.foto-zona .fz-acc .btn{width:100%;justify-content:center}}
+.foto-lista{display:flex;gap:1rem;align-items:center;margin-top:1.25rem;padding:1rem;border:1px solid var(--n300);border-radius:var(--r-m);background:#fff;max-width:48rem}
+.foto-lista figure{margin:0;width:7rem;height:7rem;border-radius:var(--r-s);overflow:hidden;flex:0 0 auto}
+.foto-lista img{width:100%;height:100%;object-fit:cover}
+.foto-lista .acc{margin-top:.6rem}
+.ia-anal{display:grid;grid-template-columns:minmax(0,20rem) minmax(0,1fr);gap:1.5rem;align-items:start;margin-top:1.25rem;max-width:48rem}
+@media (max-width:40em){.ia-anal{grid-template-columns:1fr}}
+.ia-foto{position:relative;margin:0;border-radius:var(--r-l);overflow:hidden;aspect-ratio:4/3;background:var(--n300)}
+.ia-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.ia-scan{position:absolute;left:0;right:0;top:0;height:30%;background:linear-gradient(180deg,rgba(22,60,104,0),rgba(22,60,104,.35));border-bottom:2px solid #fff;animation:iaScan 1.6s ease-in-out infinite alternate}
+.ia-foto.listo .ia-scan{display:none}
+@keyframes iaScan{from{transform:translateY(-100%)}to{transform:translateY(240%)}}
+@media (prefers-reduced-motion:reduce){.ia-scan{animation:none;opacity:.4}}
+.ia-pasos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.8rem}
+.ia-pasos li{display:flex;gap:.7rem;align-items:flex-start;color:var(--n700)}
+.ia-pasos li b{display:block;font-weight:600}
+.ia-pasos li small{display:block;color:var(--n700);margin-top:.1rem}
+.ia-pasos li.hecho,.ia-pasos li.actual{color:var(--azul-osc)}
+.ia-pt{width:1.6rem;height:1.6rem;border-radius:50%;border:2px solid var(--n300);display:grid;place-items:center;flex:0 0 auto;background:#fff}
+.ia-pasos li.hecho .ia-pt{background:var(--ok-osc);border-color:var(--ok-osc);color:#fff}
+.ia-pasos li.hecho .ia-pt .ic{width:1rem;height:1rem}
+.ia-pasos li.actual .ia-pt{border-color:var(--azul)}
+.ia-pt .girando{width:.9rem;height:.9rem;border-width:2px}
+.aviso.ia{background:#EEF4FF;border-color:#B8CCF0}
+.aviso.ia > .ic{color:var(--azul)}
+.ia-chip{display:inline-flex;align-items:center;gap:.3rem;margin-top:.4rem;padding:.15rem .55rem;border-radius:999px;background:#EEF4FF;color:var(--azul);font-size:.78rem;font-weight:600;font-family:"Inter",sans-serif;line-height:1.4;width:max-content;max-width:100%}
+.ia-chip .ic{width:.85rem;height:.85rem;flex:0 0 auto}
+.ia-chip.warn{background:var(--nar-claro);color:var(--nar-texto)}
+.ia-chip.ok{background:var(--ok-claro);color:var(--ok-osc)}
+.resumen dd .ia-chip{display:flex}
+.campo .ia-chip{display:flex;margin:0 0 .45rem}
+.rev-ia{display:grid;grid-template-columns:22rem minmax(0,1fr);gap:1rem;align-items:stretch;margin-top:1.25rem}
+.rev-ia .resumen{margin-top:0}
+.rev-foto{margin:0;border-radius:var(--r-m);overflow:hidden;min-height:14rem;background:var(--n300)}
+.rev-foto img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:60em){.rev-ia{grid-template-columns:minmax(0,18rem) minmax(0,1fr)}}
+@media (max-width:40em){.rev-ia{grid-template-columns:1fr}.rev-foto{aspect-ratio:16/10;min-height:0}}
+.rev-ia .resumen .fila{padding:.65rem 1rem;grid-template-columns:6.5rem 1fr auto;align-items:center}
+.rev-ia .resumen dd{grid-column:auto;grid-row:auto}
+/* 22/12: la zona de la foto, los consejos y los ejemplos van centrados en la tarjeta */
+.foto-zona,.tips-ia,.ej-ia,.foto-lista{margin-left:auto;margin-right:auto}
+.rev-ia .resumen dd small{display:none}
+.rev-ia .rev-foto{position:relative}
+.rev-ia .rev-foto img{position:absolute;inset:0}
+.rev-ia .resumen dd .ia-chip{display:inline-flex;margin:0 0 0 .5rem;vertical-align:.05rem}
+.rev-ia .resumen .btn{padding-top:.3rem;padding-bottom:.3rem}
+@media (max-width:40em){.rev-ia .resumen .fila{grid-template-columns:1fr auto;align-items:start}.rev-ia .resumen dd{grid-column:1/-1;grid-row:2}.rev-ia .rev-foto{position:static}.rev-ia .rev-foto img{position:static}}
+.resumen .fila.falta{background:var(--nar-claro)}
+.resumen .fila.falta.err{background:#FFF4F4}
+.falta-t{display:block;color:var(--nar-texto);font-weight:600;margin-top:.15rem}
+.fila.err .falta-t{color:var(--err-osc)}
 </style>
 </head>
 <body>
@@ -677,7 +745,7 @@ nav.secc li.ayuda{margin-left:auto}
 <symbol id="i-estrella" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
 <symbol id="i-atras" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></symbol>
+<symbol id="i-ia" viewBox="0 0 24 24"><path d="m17.29 4.14-.07 3.79c-.01.52.32 1.21.74 1.52l2.48 1.88c1.59 1.2 1.33 2.67-.57 3.27l-3.23 1.01c-.54.17-1.11.76-1.25 1.31l-.77 2.94c-.61 2.32-2.13 2.55-3.39.51l-1.76-2.85c-.32-.52-1.08-.91-1.68-.88l-3.34.17c-2.39.12-3.07-1.26-1.51-3.08l1.98-2.3c.37-.43.54-1.23.37-1.77L4.28 6.43c-.59-1.9.47-2.95 2.36-2.33l2.95.97c.5.16 1.25.05 1.67-.26l3.08-2.22c1.66-1.2 2.99-.5 2.95 1.55ZM21.91 22l-3.03-3.03"/></symbol><symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></symbol>
 <symbol id="i-luz" viewBox="0 0 24 24"><path d="M6 21V9"/><path d="M6 9V5h7"/><path d="M13 5h4l1.6 5.4h-7.2L13 5Z"/><path d="M11.4 10.4h7.2l-1 3.4h-5.2Z"/></symbol>
 <symbol id="i-auto" viewBox="0 0 24 24"><path d="M4.5 16.5V19h3v-2.5M16.5 16.5V19h3v-2.5"/><path d="M3.4 16.5h17.2v-3.4l-1.7-4.2a2 2 0 0 0-1.9-1.3H7a2 2 0 0 0-1.9 1.3l-1.7 4.2Z"/><path d="M3.4 12.6h17.2"/></symbol>
 <symbol id="i-arbol" viewBox="0 0 24 24"><path d="M12 21v-5"/><path d="M12 16a5 5 0 0 0 4.6-7 4.4 4.4 0 0 0-9.2 0A5 5 0 0 0 12 16Z"/><path d="M5 21h14"/></symbol>
@@ -917,7 +985,8 @@ function fd(s){var d=new Date(s+'T12:00:00'); return d.getDate()+' de '+MESES[d.
 var LOCALIDADES=['Caseros','Ciudadela','Ciudad Jardín Lomas del Palomar','El Libertador','José Ingenieros','Loma Hermosa','Martín Coronado','Pablo Podestá','Remedios de Escalada','Santos Lugares','Sáenz Peña','Villa Bosch','Villa Raffo','11 de Septiembre','Churruca'];
 var PASOS=['Qué pasó','Más detalles','Dónde','Fotos y envío','Revisar'];
 /* 15/12/2026: el asistente tiene 3 pasos. Las preguntas van dentro de «Qué pasó» y la revisión dentro de «Fotos y envío». */
-var LBL={1:'Qué pasó',3:'Dónde',4:'Fotos y envío'};
+/* 22/12/2026: el reporte empieza por la foto. La IA completa el formulario y el vecino lo revisa. */
+var LBL={0:'Foto',1:'Qué pasó',3:'Dónde',4:'Revisá y enviá'};
 var KB='mi3f_nuevo_reporte_v1';
 
 /* ============================================================ BASE */
@@ -928,18 +997,18 @@ function sinTildes(s){return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').t
 function sit(id){for(var i=0;i<SIT.length;i++) if(SIT[i].id===id) return SIT[i]; return null}
 function anunciar(t){var a=$('#anuncio'); a.textContent=''; setTimeout(function(){a.textContent=t},30)}
 
-function nuevo(){return {paso:1, sit:null, sitOrig:null, riesgo:null, resp:{}, loc:{calle:'',altura:'',loc:'',ref:'',lat:null,lng:null,marcado:false,conf:false,gps:null,geo:null,sinNum:false,esq:'',lugar:''}, coinc:null, recol:null, aporte:{texto:'', fotos:[], como:null}, coincPropio:false, fotos:[], fotoErr:'', desc:'', vista:'', resumen:false, fin:null, envio:null}}
+function nuevo(){return {paso:0, ia:null, preSit:null, preCat:null, sit:null, sitOrig:null, riesgo:null, resp:{}, loc:{calle:'',altura:'',loc:'',ref:'',lat:null,lng:null,marcado:false,conf:false,gps:null,geo:null,sinNum:false,esq:'',lugar:''}, coinc:null, recol:null, aporte:{texto:'', fotos:[], como:null}, coincPropio:false, fotos:[], fotoErr:'', desc:'', vista:'', resumen:false, fin:null, envio:null}}
 var st=nuevo(), errores={};
 
 function actual(){return st.sit?sit(st.sit):null}
 function preguntas(){var s=actual(); return s?s.q:[]}
-function pasosActivos(){ return [1,3,4] }
+function pasosActivos(){ return [0,4] }
 function siguientePaso(n){var a=pasosActivos(); for(var i=0;i<a.length;i++) if(a[i]>n) return a[i]; return 4}
-function anteriorPaso(n){var a=pasosActivos(); for(var i=a.length-1;i>=0;i--) if(a[i]<n) return a[i]; return 1}
+function anteriorPaso(n){var a=pasosActivos(); for(var i=a.length-1;i>=0;i--) if(a[i]<n) return a[i]; return 0}
 
 /* ============================================================ BORRADOR */
 function guardar(){
-  if(!st.sit || st.fin) return;
+  if(!st.sit || st.fin || st.paso===0) return;
   var c=JSON.parse(JSON.stringify(st)); c.fotos=[]; c.aporte.fotos=[]; c.titulo=actual().t;
   try{localStorage.setItem(KB, JSON.stringify(c)); $('#guarda').hidden=false}catch(e){}
 }
@@ -959,15 +1028,15 @@ function pintarPasos(){
     $('#pasoMovil').textContent=ok?'Información sumada':'Paso 3 de 3 · Sumar información';
     return;
   }
-  var a=pasosActivos(), h='';
+  var a=pasosActivos(), h='', cur=a.indexOf(st.paso)>=0?st.paso:4;
   a.forEach(function(n,i){
-    var nom=LBL[n], cls=(n<st.paso||st.fin?'hecho':(n===st.paso?'actual':''));
+    var nom=LBL[n], cls=(n<cur||st.fin?'hecho':(n===cur?'actual':''));
     var estado=cls==='hecho'?' (completo)':cls==='actual'?' (paso actual)':'';
     h+='<li class="'+cls+'"'+(cls==='actual'?' aria-current="step"':'')+'><span class="barra" aria-hidden="true"></span><span class="rot">'+nom+'<span class="sr">'+estado+'</span></span></li>';
   });
   $('#pasos').innerHTML=h;
-  var pos=a.indexOf(st.paso)+1;
-  $('#pasoMovil').textContent=st.fin?'Reporte enviado':'Paso '+pos+' de '+a.length+' · '+LBL[st.paso]+(st.vista==='coinc'?' · ¿Ya está reportado?':'');
+  var pos=a.indexOf(cur)+1;
+  $('#pasoMovil').textContent=st.fin?'Reporte enviado':'Paso '+pos+' de '+a.length+' · '+LBL[cur]+(st.vista==='coinc'?' · ¿Ya está reportado?':st.vista==='ia'?' · Analizando la foto':cur!==st.paso?' · Cambiando «'+LBL[st.paso]+'»':'');
 }
 
 function pintarTuyo(){
@@ -995,6 +1064,7 @@ function pintar(foco){
   if(st.fin) html=vistaFin();
   else if(st.vista==='aporte') html=vistaAporte();
   else if(st.vista==='aporteOk') html=vistaAporteOk();
+  else if(st.paso===0) html=st.vista==='ia'?vistaIA():paso0();
   else if(st.paso===1) html=paso1();
   else if(st.paso===2) html=paso2();
   else if(st.paso===3) html=st.vista==='coinc'?vistaCoinc():st.vista==='recol'?vistaRecol():paso3();
@@ -1019,6 +1089,7 @@ function pintarPie(){
   if(st.paso===4&&st.envio==='sesion') sg.hidden=true;
   if(st.paso===1&&st.sit&&!st.vista) sg.hidden=false;
   if(st.vista==='riesgo') sg.hidden=true;
+  if(st.paso===0){ at.hidden=true; pie.hidden=st.vista==='ia'||!(st.ia&&st.ia.estado==='listo'); sg.hidden=pie.hidden; sg.innerHTML='Revisar lo que completamos' }
 }
 
 /* ---------- paso 1 ---------- */
@@ -1391,6 +1462,7 @@ function guiaFotos(s,g){
     '<p class="enc">Para la cuadrilla sirve '+FOTO_META[f[0]].enc+'</p></div></div>';
 }
 function paso4(){
+  if(st.ia) return paso4IA();
   var s=actual(), g=GUIA[s.ev]||GUIA.opc;
   return '<h2 id="tituloPaso" tabindex="-1">'+(s.ev==='no'?'Último paso: revisá y enviá':s.ev==='rec'?'Sumá una foto y enviá':'Fotos y envío')+'</h2>'+errorEnvio()+
     (s.ev==='no'?'':guiaFotos(s,g)+bloqueFotos('reporte'))+
@@ -1440,6 +1512,264 @@ function vistaFin(){
     '<aside class="fin-der" aria-label="Número de reporte"><span class="sello">'+ic('i-check')+'</span><p class="ok-t">Reporte enviado</p>'+
     '<div class="numero"><span>Reporte N.º</span><b>'+st.fin+'</b></div><p class="guarda-n">Guardalo para consultarlo. También te lo mandamos por correo.</p>'+
     '<p class="small" style="color:var(--n700)">Número de ejemplo del prototipo.</p></aside></div>';
+}
+
+/* ============================================================ FOTO + IA (22/12/2026)
+   El reporte empieza por la foto. La IA (simulada en el prototipo) lee los metadatos de la foto
+   (ubicación y fecha) y reconoce el problema; con eso completa el formulario. El vecino revisa,
+   cambia lo que no esté bien y envía. Nada se envía sin que el vecino lo confirme. */
+var EJ_IA={
+  bache:{n:'Bache', sit:'vp-bache', resp:{bache:0}, gps:true, min:35,
+    loc:{calle:'Av. San Martín', altura:'2870', loc:'Caseros', lat:-34.60585, lng:-58.56205},
+    desc:'Bache grande con agua acumulada en el asfalto, junto al cordón. Ocupa parte del carril.'},
+  basura:{n:'Basura', sit:'hu-acum', resp:{dondeBasura:0, queBasura:0}, gps:true, min:20,
+    loc:{calle:'Sabattini', altura:'3420', loc:'Caseros', lat:-34.60862, lng:-58.55981},
+    desc:'Bolsas y cajas de basura amontonadas al pie de un poste. Ocupan parte de la vereda.'},
+  luminaria:{n:'Luminaria', sit:'ap-cableado', resp:{alcance:0}, gps:true, min:50,
+    loc:{calle:'Bonifacini', altura:'1450', loc:'Caseros', lat:-34.60231, lng:-58.56644},
+    desc:'La luminaria del poste quedó colgando de los cables, lejos del alcance de la mano.'},
+  arbol:{n:'Árbol', sit:'ev-poda', resp:{poda:0}, gps:true, min:90,
+    loc:{calle:'Lisandro Medina', altura:'2230', loc:'Caseros', lat:-34.60943, lng:-58.56872},
+    desc:'Árbol de vereda con ramas bajas y una rama quebrada que cuelga sobre el pasto.'},
+  sumidero:{n:'Desagüe', sit:'hu-destapar', resp:{desague:0}, gps:false, min:15,
+    desc:'Rejilla del desagüe junto al cordón, tapada con hojas y botellas.'},
+  auto:{n:'Auto', sit:'aa', resp:{}, gps:true, min:120,
+    loc:{calle:'Bartolomé Mitre', altura:'4120', loc:'Caseros', lat:-34.60402, lng:-58.56037},
+    desc:'Auto viejo cubierto de polvo, estacionado junto al cordón. Parece que no se mueve hace tiempo.'}
+};
+var EJ_ORDEN=['bache','basura','luminaria','arbol','sumidero','auto'];
+
+/* Lee la ubicación y la fecha que guarda la cámara en la foto (EXIF de JPEG). */
+function leerExif(buf){
+  try{
+    var v=new DataView(buf); if(v.getUint16(0)!==0xFFD8) return null;
+    var o=2;
+    while(o<v.byteLength-10){
+      var m=v.getUint16(o);
+      if(m===0xFFE1 && v.getUint32(o+4)===0x45786966) return exifTiff(v,o+10);
+      if((m&0xFF00)!==0xFF00) return null;
+      o+=2+v.getUint16(o+2);
+    }
+  }catch(e){}
+  return null;
+}
+function exifTiff(v,t){
+  var le=v.getUint16(t)===0x4949, out={};
+  function u16(p){return v.getUint16(p,le)} function u32(p){return v.getUint32(p,le)}
+  function ifd(p){var n=u16(p), r={}; for(var i=0;i<n;i++){var e=p+2+i*12; r[u16(e)]={cnt:u32(e+4),off:e+8}} return r}
+  function rat(e,k){var p=t+u32(e.off); return u32(p+k*8)/u32(p+k*8+4)}
+  function str(e){var p=e.cnt>4?t+u32(e.off):e.off, x=''; for(var i=0;i<e.cnt-1;i++) x+=String.fromCharCode(v.getUint8(p+i)); return x}
+  var i0=ifd(t+u32(t+4));
+  if(i0[0x8769]){ var ex=ifd(t+u32(i0[0x8769].off)); if(ex[0x9003]) out.fecha=str(ex[0x9003]) }
+  if(!out.fecha && i0[0x0132]) out.fecha=str(i0[0x0132]);
+  if(i0[0x8825]){
+    var g=ifd(t+u32(i0[0x8825].off));
+    if(g[2]&&g[4]){
+      var la=rat(g[2],0)+rat(g[2],1)/60+rat(g[2],2)/3600, lo=rat(g[4],0)+rat(g[4],1)/60+rat(g[4],2)/3600;
+      if(g[1]&&str(g[1]).charAt(0)==='S') la=-la; if(g[3]&&str(g[3]).charAt(0)==='W') lo=-lo;
+      if(isFinite(la)&&isFinite(lo)&&(la||lo)){ out.lat=la; out.lng=lo }
+    }
+  }
+  return out;
+}
+function fechaExif(f){var m=/^(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d)/.exec(f||''); return m?new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]):null}
+function textoCuando(d){
+  if(!d) return null;
+  var hoy=new Date(), ay=new Date(hoy.getTime()-864e5), hh=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+  var dia=d.toDateString()===hoy.toDateString()?'Hoy':d.toDateString()===ay.toDateString()?'Ayer':d.getDate()+' de '+MESES[d.getMonth()];
+  return dia+' a las '+hh;
+}
+
+/* La IA arranca: con una foto de ejemplo o con la del vecino. */
+function iniciarIA(foto, ej, meta){
+  var guardados={preSit:st.preSit, preCat:st.preCat};
+  st=Object.assign(nuevo(), guardados);
+  st.paso=0; st.vista='ia'; st.fotos=[foto];
+  st.ia={estado:'analizando', paso:0, fuente:ej?'ejemplo':'propia', ej:ej||null, meta:meta||{}, campos:{}, editado:{}, res:{}};
+  if(foto.est==='subiendo') simularSubida(foto);
+  /* lo que la IA puede saber */
+  var r=st.ia.res, E=ej?EJ_IA[ej]:null;
+  if(E){
+    r.sit=E.sit; r.resp=E.resp; r.desc=E.desc; r.det=sit(E.sit).tipo;
+    r.cuando=new Date(Date.now()-E.min*60000);
+    if(E.gps) r.loc=E.loc;
+  } else {
+    var cand=st.preSit||(st.preCat?(FRECUENTES.filter(function(id){return sit(id).cat===st.preCat})[0]||SIT.filter(function(x){return x.cat===st.preCat&&x.ev!=='no'})[0].id):null);
+    r.propuesta=!st.preSit; r.sit=cand||FRECUENTES[(meta&&meta.tam||0)%FRECUENTES.length]; r.resp={}; r.desc=''; r.det=sit(r.sit).tipo;
+    r.cuando=fechaExif(meta&&meta.fecha)||new Date();
+    r.cuandoFoto=!!fechaExif(meta&&meta.fecha);
+    if(meta&&meta.lat!=null) r.gps={lat:meta.lat,lng:meta.lng};
+  }
+  if(r.gps) geoInversa(r.gps.lat, r.gps.lng);
+  pintar(); window.scrollTo(0,0);
+  pasoIA();
+}
+function geoInversa(lat,lng){
+  var r=st.ia.res; r.loc={calle:'',altura:'',loc:'',lat:lat,lng:lng,busca:true};
+  fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&accept-language=es&zoom=18&lat='+lat+'&lon='+lng).then(function(x){return x.json()}).then(function(x){
+    var a=(x&&x.address)||{}, txt=[a.suburb,a.city_district,a.town,a.city,a.village,a.neighbourhood].filter(Boolean).join(' | '), lc='';
+    LOCALIDADES.forEach(function(l){ if(!lc && sinTildes(txt).indexOf(sinTildes(l))>=0) lc=l });
+    r.loc.calle=a.road||a.pedestrian||''; r.loc.altura=(a.house_number||'').replace(/\D.*$/,''); r.loc.loc=lc; r.loc.busca=false;
+    if(st.ia.estado==='listo'){ aplicarLoc(); pintar(false) }
+  }).catch(function(){ r.loc.busca=false });
+}
+function pasoIA(){
+  setTimeout(function(){
+    if(!st.ia||st.ia.estado!=='analizando') return;
+    st.ia.paso++;
+    if(st.ia.paso<4){ repintarIA(); pasoIA(); return }
+    aplicarIA(); st.ia.estado='listo';
+    setTimeout(function(){ if(st.vista==='ia'){ st.vista=''; irRevision() } },650);
+    repintarIA();
+  },st.ia&&st.ia.fuente==='ejemplo'?750:900);
+}
+function repintarIA(){ if(st.vista!=='ia') return; var c=$('#cuerpo'); c.innerHTML=vistaIA(); var t=$('#tituloPaso'); if(t&&st.ia.estado==='listo') anunciar(t.textContent) }
+function aplicarIA(){
+  var r=st.ia.res, c=st.ia.campos;
+  st.sit=r.sit; st.sitOrig=null; st.resp=JSON.parse(JSON.stringify(r.resp||{}));
+  /* si una respuesta cambia la clasificación, se aplica igual que cuando la elige el vecino */
+  var base=sit(r.sit); base.q.forEach(function(k){var o=PREG[k].ops&&PREG[k].ops[st.resp[k]]; if(o&&o.go){st.sitOrig=base.id; st.sit=o.go}});
+  st.desc=r.desc||'';
+  c.problema=r.propuesta?'propuesta':'foto';
+  c.detalles=sit(st.sitOrig||st.sit).q.length?(faltanResp().length?'falta':'foto'):null;
+  c.desc=r.desc?'foto':'vacia';
+  c.cuando=r.cuandoFoto===false?'subida':'meta';
+  st.cuando=r.cuando?r.cuando.getTime():Date.now();
+  aplicarLoc();
+}
+function aplicarLoc(){
+  var r=st.ia.res, L=st.loc;
+  if(r.loc && !st.ia.editado[3]){
+    L.calle=r.loc.calle||''; L.altura=r.loc.altura||''; L.loc=r.loc.loc||''; L.lat=r.loc.lat; L.lng=r.loc.lng;
+    L.marcado=true; L.conf=false; L.sinNum=false; L.geo='ok';
+  }
+  st.ia.campos.donde=r.loc?(L.loc?'meta':'falta'):'falta';
+}
+function irRevision(){
+  if(st.loc.loc && st.coinc==null && candidatos().length){ st.paso=3; st.vista='coinc'; st.resumen=true; guardar(); pintar(); window.scrollTo(0,0); return }
+  ir(4);
+}
+
+/* Qué falta para poder enviar */
+function faltanResp(){
+  var base=sit(st.sitOrig||st.sit); if(!base) return [];
+  return base.q.filter(function(qid){var q=PREG[qid]; return q.texto?!(st.resp[qid]||'').trim():st.resp[qid]==null});
+}
+function faltaDonde(){
+  var L=st.loc;
+  if(!L.loc) return true;
+  if(L.marcado) return false;
+  if(!L.calle.trim()) return true;
+  return L.sinNum?!L.esq.trim():!/^\d{1,5}$/.test(L.altura.trim());
+}
+function faltan(){
+  var f=[]; if(!st.sit) f.push('problema');
+  if(faltanResp().length) f.push('detalles');
+  if(faltaDonde()) f.push('donde');
+  return f;
+}
+
+/* ---------- paso 0: la foto ---------- */
+function paso0(){
+  var pre=st.preSit?sit(st.preSit).t:st.preCat?CATS[st.preCat].n:null;
+  var h='<h2 id="tituloPaso" tabindex="-1">Empezá con una foto del problema</h2>'+
+    '<p class="bajada">Con la foto completamos el reporte por vos: qué pasa, dónde y cuándo. Después revisás los datos y lo enviás.</p>';
+  if(pre) h+='<div class="aviso">'+ic('i-info')+'<p>Elegiste <b>'+esc(pre)+'</b>. Sacale una foto y completamos el resto.</p></div>';
+  if(st.fotoErr) h+='<div class="aviso err" role="alert">'+ic('i-info')+'<p>'+st.fotoErr+'</p></div>';
+  if(st.ia && st.fotos.length){
+    h+='<div class="foto-lista"><figure><img src="'+st.fotos[0].u+'" alt="Tu foto"></figure><div><p><b>Ya analizamos esta foto.</b></p><p class="small" style="color:var(--n700)">Si querés empezar con otra, la analizamos de nuevo y se reemplazan los datos.</p>'+
+      '<div class="acc"><button class="btn btn-chico" type="button" data-elegir="f-ia-gal">'+ic('i-img')+'Usar otra foto</button></div></div></div>';
+  } else {
+    h+='<div class="foto-zona"><span class="fz-ic">'+ic('i-cam')+'</span><p class="fz-t">Sacá una foto o elegila de tu galería</p><p class="fz-s">JPG, PNG o HEIC de hasta 10 MB. Si la foto tiene la ubicación guardada, la usamos para marcar el punto.</p>'+
+      '<div class="fz-acc"><button class="btn btn-azul" type="button" data-elegir="f-ia-cam">'+ic('i-cam')+'Sacar una foto</button><button class="btn" type="button" data-elegir="f-ia-gal">'+ic('i-img')+'Elegir de la galería</button></div></div>';
+  }
+  h+='<input hidden type="file" id="f-ia-cam" accept="image/*" capture="environment" data-fotoia><input hidden type="file" id="f-ia-gal" accept="image/jpeg,image/png,image/heic,image/webp" data-fotoia>'+
+    '<ul class="tips-f tips-ia"><li>'+ic('i-img')+'<span><b>Que se vea el problema entero.</b> Si podés, con algo que ayude a ubicarlo: un número, una esquina.</span></li>'+
+    '<li>'+ic('i-ia')+'<span><b>La IA completa el reporte.</b> Vos revisás cada dato antes de enviarlo.</span></li></ul>'+
+    '<div class="ej-ia"><p class="etq-ej">¿No tenés una a mano? Probá con una foto de ejemplo</p><div class="ej-grid">'+
+    EJ_ORDEN.map(function(k){return '<button type="button" class="ej-b" data-ejia="'+k+'"><span class="ej-img">'+imgRef(k,'')+'</span><span class="ej-n">'+EJ_IA[k].n+'</span></button>'}).join('')+'</div></div>'+
+    '<p class="nota"><b>Nota</b>22/12/2026: la foto es obligatoria y va primero. La IA propone el problema, las respuestas, la ubicación (de los datos de la foto) y una descripción. El vecino revisa y confirma: nada se envía sin su confirmación. Las fotos de ejemplo son sólo para probar el prototipo (la del desagüe no tiene ubicación, y en la del auto la IA no puede saber hace cuánto está).</p>'+
+    '<p class="nota regla"><b>Regla a definir</b>Con qué seguridad mínima la IA completa un campo (propuesta: si no está segura, lo deja vacío y lo pide). Qué pasa si la foto no muestra un problema (se pide otra o se elige el problema a mano). Si se borran los metadatos de la foto después de leerlos (propuesta: sí, antes de guardarla).</p>';
+  return h;
+}
+
+/* ---------- analizando ---------- */
+function vistaIA(){
+  var r=st.ia.res, n=st.ia.paso, L=r.loc;
+  var dondeTx=L?(L.calle?esc(L.calle+' '+L.altura)+(L.loc?', '+esc(L.loc):''):'Encontramos el punto en el mapa'):'La foto no tiene ubicación: te la pedimos después';
+  var items=[
+    ['Leyendo la ubicación de la foto', dondeTx],
+    ['Leyendo la fecha y la hora', textoCuando(r.cuando)||'Sin fecha'],
+    ['Reconociendo el problema', esc(sit(r.sit).t)],
+    ['Completando el formulario', 'Listo']
+  ];
+  return '<h2 id="tituloPaso" tabindex="-1">'+(st.ia.estado==='listo'?'Listo, ya completamos tu reporte':'Estamos analizando tu foto')+'</h2>'+
+    '<p class="bajada">Tarda unos segundos. Después revisás todo antes de enviarlo.</p>'+
+    '<div class="ia-anal"><figure class="ia-foto'+(st.ia.estado==='listo'?' listo':'')+'"><img src="'+st.fotos[0].u+'" alt="Tu foto"><span class="ia-scan" aria-hidden="true"></span></figure>'+
+    '<ol class="ia-pasos" aria-live="polite">'+items.map(function(it,i){
+      var cls=i<n||st.ia.estado==='listo'?'hecho':i===n?'actual':'';
+      return '<li class="'+cls+'"><span class="ia-pt" aria-hidden="true">'+(cls==='hecho'?ic('i-check'):cls==='actual'?'<span class="girando"></span>':'')+'</span><span><b>'+it[0]+'</b>'+(cls==='hecho'?'<small>'+it[1]+'</small>':'')+'</span></li>';
+    }).join('')+'</ol></div>';
+}
+
+/* ---------- revisar y enviar ---------- */
+function chipIA(k){
+  var c=st.ia.campos[k], ed=st.ia.editado;
+  if((k==='problema'||k==='detalles')&&ed[1]) c='vos';
+  if(k==='donde'&&ed[3]&&!faltaDonde()) c='vos';
+  if(k==='desc'&&ed.desc) c='vos';
+  if(k==='detalles'&&c==='falta'&&!faltanResp().length) c='vos';
+  if(k==='donde'&&c==='falta'&&!faltaDonde()) c='vos';
+  if(k==='cuando'&&c==='meta') c='fecha';
+  if(k==='desc'&&c==='foto') c='texto';
+  var t={foto:'Detectado en la foto', meta:'De la ubicación de la foto', fecha:'De los datos de la foto', texto:'Escrita por la IA a partir de la foto', propuesta:'Propuesto por la IA: revisalo', subida:'Cuando subiste la foto', vos:'Revisado por vos'}[c];
+  /* 22/12: el origen se dice una sola vez, arriba; por dato sólo se marca lo que la IA no está segura */
+  if(!t||c!=='propuesta') return '';
+  return '<span class="ia-chip'+(c==='propuesta'?' warn':c==='vos'?' ok':'')+'">'+(c==='vos'?ic('i-check'):ic('i-ia'))+t+'</span>';
+}
+function paso4IA(){
+  var s=actual(), L=st.loc, orig=sit(st.sitOrig||st.sit), fr=faltanResp(), fd=faltaDonde(), err=st.faltaErr;
+  var resp=orig.q.map(function(qid){var q=PREG[qid]; if(q.texto) return st.resp[qid]?'«'+esc(st.resp[qid])+'»':null; var o=q.ops[st.resp[qid]]; return o?esc(o.t):null}).filter(Boolean);
+  function fila(dt,dd,paso,chip,falta){
+    return '<div class="fila'+(falta?' falta'+(err?' err':''):'')+'"><dt>'+dt+'</dt><dd>'+dd+(chip||'')+'</dd>'+
+      (paso?'<button class="btn '+(falta?'btn-azul falta-b':'btn-texto')+' btn-chico" type="button" data-cambiar="'+paso+'">'+(falta?'Completar':'Cambiar')+'<span class="sr"> '+dt.toLowerCase()+'</span></button>':'<span></span>')+'</div>';
+  }
+  var n=fr.length+(fd?1:0);
+  var h='<h2 id="tituloPaso" tabindex="-1">Revisá y enviá</h2>'+errorEnvio()+
+    '<div class="aviso ia">'+ic('i-ia')+'<p><b>Completamos el reporte con tu foto.</b> El problema, la ubicación, la fecha y la descripción salen de la foto y de sus datos. Revisalos: si algo no está bien, tocá «Cambiar».</p></div>';
+  if(n) h+='<div class="aviso '+(err?'err':'nar')+'"'+(err?' role="alert"':'')+'>'+ic('i-info')+'<p>'+(n===1?'Falta un dato que no pudimos sacar de la foto':'Faltan '+n+' datos que no pudimos sacar de la foto')+'. Completalo'+(n===1?'':'s')+' para poder enviar.</p></div>';
+  h+='<div class="rev-ia"><figure class="rev-foto"><img src="'+st.fotos[0].u+'" alt="Tu foto"></figure><dl class="resumen">'+
+    fila('Problema', esc(s.t)+'<small>Lo atiende '+esc(CATS[s.cat].n)+'</small>', 1, chipIA('problema'));
+  if(orig.q.length){
+    if(fr.length) h+=fila('Detalles', (resp.length?resp.join(' · ')+'<br>':'')+'<span class="falta-t">Falta responder: '+fr.map(function(q){return esc(PREG[q].p)}).join(' · ')+'</span>', 1, '', true);
+    else h+=fila('Detalles', resp.join(' · '), 1, chipIA('detalles'));
+  }
+  if(fd) h+=fila('Dónde', (L.lat!=null&&L.marcado?'Punto de la foto en el mapa<br>':'')+'<span class="falta-t">'+(st.ia.res.loc?'Elegí la localidad o confirmá la dirección':'La foto no tiene ubicación: marcá dónde está')+'</span>', 3, '', true);
+  else h+=fila('Dónde', esc(L.calle+(L.sinNum?' y '+L.esq:' '+L.altura))+', '+esc(L.loc)+(L.ref?'<small>'+esc(L.ref)+'</small>':'')+'<small>'+(L.conf?'Punto confirmado en el mapa':L.marcado?'Punto del mapa según la foto':'Sin punto en el mapa: se usa la dirección')+'</small>', 3, chipIA('donde'));
+  h+=fila('Cuándo', esc(textoCuando(new Date(st.cuando||Date.now()))), null, chipIA('cuando'));
+  if(st.coinc==='duda') h+=fila('Parecido a', 'Reporte N.º '+esc((candidatos().filter(function(c){return !c.propio})[0]||{}).n||'')+'<small>Marcaste que no estás seguro: el área revisa si es el mismo.</small>', 3);
+  h+='</dl></div>'+
+    '<div class="campos"><div class="campo"><label for="desc">Descripción<span class="hint">'+(st.ia.campos.desc==='foto'?'Cambiala o sumá lo que no se vea en la foto.':esc(PISTA[s.id]||'Contá lo que no se vea en la foto. Es opcional.'))+'</span></label>'+
+    chipIA('desc')+'<textarea id="desc" maxlength="500">'+esc(st.desc)+'</textarea><p class="cuenta"><span id="c-desc">'+st.desc.length+'</span> de 500</p></div></div>'+
+    bloqueFotos('reporte')+
+    '<dl class="resumen"><div class="fila"><dt>Te avisamos</dt><dd>Por correo y en Mis Reportes<small>A la cuenta con la que ingresaste</small></dd><span></span></div></dl>'+
+    '<div class="aviso">'+ic('i-info')+'<p>La dirección, las fotos y la descripción los ve el área que lo atiende. En el mapa público el reporte aparece con la ubicación aproximada y sin tus datos.</p></div>'+
+    '<p class="nota"><b>Nota</b>Cada dato muestra de dónde salió: de la foto, de la ubicación de la foto o propuesto por la IA. Cuando el vecino lo cambia o lo confirma pasa a «Revisado por vos». Lo que la IA no pudo saber queda marcado y bloquea el envío hasta que se complete.</p>';
+  return h;
+}
+
+function enlazarIA(){
+  document.querySelectorAll('[data-ejia]').forEach(function(b){b.onclick=function(){
+    var k=b.dataset.ejia; iniciarIA({u:FOTOS[k],est:'ok',ej:k}, k);
+  }});
+  document.querySelectorAll('[data-fotoia]').forEach(function(inp){inp.onchange=function(){
+    var f=inp.files[0]; if(!f) return; st.fotoErr='';
+    if(!/^image\//.test(f.type)){ st.fotoErr='<b>«'+esc(f.name)+'» no es una foto.</b> Subí una foto JPG, PNG o HEIC.'; pintar(false); return }
+    if(f.size>10*1024*1024){ st.fotoErr='<b>«'+esc(f.name)+'» pesa más de 10 MB.</b> Probá con otra foto.'; pintar(false); return }
+    var foto={u:URL.createObjectURL(f),est:'subiendo',p:10};
+    f.slice(0,262144).arrayBuffer().then(function(buf){ var m=leerExif(buf)||{}; m.tam=f.size; iniciarIA(foto,null,m) })
+      .catch(function(){ iniciarIA(foto,null,{tam:f.size}) });
+  }});
 }
 
 /* ============================================================ EVENTOS */
@@ -1505,10 +1835,11 @@ function enlazar(){
   document.querySelectorAll('[data-quitar]').forEach(function(b){b.onclick=function(){
     var p=b.dataset.quitar.split(':'), dest=p[0]==='aporte'?st.aporte.fotos:st.fotos; dest.splice(parseInt(p[1],10),1); pintar(false); anunciar('Foto quitada.');
   }});
-  var d=$('#desc'); if(d) d.oninput=function(){st.desc=d.value; $('#c-desc').textContent=d.value.length};
+  var d=$('#desc'); if(d) d.oninput=function(){st.desc=d.value; if(st.ia) st.ia.editado.desc=true; $('#c-desc').textContent=d.value.length};
   var at=$('#aporteTx'); if(at) at.oninput=function(){st.aporte.texto=at.value; $('#c-aporteTx').textContent=at.value.length};
-  document.querySelectorAll('[data-cambiar]').forEach(function(b){b.onclick=function(){st.resumen=true; ir(parseInt(b.dataset.cambiar,10))}});
-  var ot=$('#otro'); if(ot) ot.onclick=function(){borrarBorrador(); st=nuevo(); errores={}; pintar()};
+  document.querySelectorAll('[data-cambiar]').forEach(function(b){b.onclick=function(){if(st.ia) st.ia.editado[b.dataset.cambiar]=true; st.resumen=true; ir(parseInt(b.dataset.cambiar,10))}});
+  enlazarIA();
+  var ot=$('#otro'); if(ot) ot.onclick=function(){borrarBorrador(); st=nuevo(); errores={}; pintar(); window.scrollTo(0,0)};
 }
 
 function simularSubida(o){
@@ -1715,9 +2046,12 @@ function ir(n){st.paso=n; st.vista=''; errores={}; guardar(); pintar(); window.s
 
 window.addEventListener('online',function(){ if(st.envio==='red'){ st.envio=null; pintar(false); anunciar('Volvió la conexión. Ya podés enviar el reporte.') } });
 $('#seguir').onclick=function(){
+  if(st.paso===0){ if(st.ia&&st.ia.estado==='listo') irRevision(); return }
   if(st.vista==='aporte'){ st.aporte.texto=($('#aporteTx')||{}).value||''; borrarBorrador(); avisarPanel(true); st.vista='aporteOk'; pintar(); return }
   if(st.paso===1){ if(!st.sit) return; if(!validar()){ pintar(false); var e1=document.querySelector('.pregunta[aria-describedby] input, [aria-invalid="true"]'); if(e1) e1.focus(); anunciar('Respondé las preguntas marcadas.'); return } if(st.resumen){ st.resumen=false; ir(4); return } ir(siguientePaso(1)); return }
-  if(st.paso===4){ st.desc=($('#desc')||{}).value||st.desc; if(st.envio==='enviando') return; enviar(false); return }
+  if(st.paso===4){ st.desc=($('#desc')||{}).value||st.desc; if(st.envio==='enviando') return;
+    if(faltan().length){ st.faltaErr=true; pintar(false); var fb=document.querySelector('.falta-b'); if(fb){ fb.scrollIntoView({block:'center'}); fb.focus() } anunciar('Completá los datos marcados antes de enviar.'); return }
+    enviar(false); return }
   if(!validar()){
     pintar(false);
     var e=document.querySelector('[aria-invalid="true"], .pregunta[aria-describedby] input');
@@ -1726,13 +2060,13 @@ $('#seguir').onclick=function(){
     return;
   }
   if(st.paso===3 && SIT_RECOL[st.sit] && st.recol!=='si'){ st.vista='recol'; st.recol=null; guardar(); pintar(); window.scrollTo(0,0); return }
-  if(st.paso===3 && !st.resumen && st.coinc==null && candidatos().length){ st.vista='coinc'; guardar(); pintar(); window.scrollTo(0,0); return }
+  if(st.paso===3 && st.coinc==null && candidatos().length){ st.vista='coinc'; guardar(); pintar(); window.scrollTo(0,0); return }
   if(st.resumen){ st.resumen=false; ir(4); return }
   ir(siguientePaso(st.paso));
 };
 $('#atras').onclick=function(){
   if(st.vista==='aporte'){ st.vista='coinc'; pintar(); return }
-  if(st.vista==='coinc'){ st.vista=''; pintar(); return }
+  if(st.vista==='coinc'){ st.vista=''; if(st.ia){ ir(0); return } pintar(); return }
   if(st.vista==='recol'){ st.vista=''; st.recol=null; pintar(); return }
   if(st.vista==='riesgo'){ st.vista=''; st.sit=null; pintar(); return }
   if(st.resumen){ st.resumen=false; ir(4); return }
@@ -1750,12 +2084,12 @@ $('#atras').onclick=function(){
   var b=leerBorrador();
   if(b && !pre){
     $('#borrador').hidden=false; $('#borradorTx').textContent=sit(b.sit).t;
-    $('#borradorSeguir').onclick=function(){ st=Object.assign(nuevo(), b); $('#borrador').hidden=true; pintar() };
+    $('#borradorSeguir').onclick=function(){ st=Object.assign(nuevo(), b); if(!st.fotos.length){ st.paso=0; st.ia=null; st.vista=''; st.resumen=false } $('#borrador').hidden=true; pintar() };
     $('#borradorDescartar').onclick=function(){ borrarBorrador(); $('#borrador').hidden=true; pintar() };
   }
-  if(pre && sit(pre)){ elegir(pre); history.replaceState(null,'',location.pathname); return }
+  if(pre && sit(pre)){ st.preSit=pre; st.preCat=sit(pre).cat; history.replaceState(null,'',location.pathname); pintar(false); return }
   /* llegó con una categoría pedida (?reportar=HU o ?cat=HU): se abre esa categoría */
-  var cp=q.get('cat')||q.get('reportar'); if(cp && CATS[cp]) st.catAbierta=cp;
+  var cp=q.get('cat')||q.get('reportar'); if(cp && CATS[cp]){ st.catAbierta=cp; st.preCat=cp }
   pintar(false);
 })();
 </script>

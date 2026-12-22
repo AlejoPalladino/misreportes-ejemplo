@@ -1537,9 +1537,10 @@ function pintarPop(){
     if(cls==='arriba'){fl.style.left=fx+'px'; fl.style.top=ph+'px'} else if(cls==='abajo'){fl.style.left=fx+'px'; fl.style.top='0px'} else if(cls==='der'){fl.style.left='0px'; fl.style.top=fy+'px'} else {fl.style.left=pw+'px'; fl.style.top=fy+'px'}
     pop.insertBefore(fl,pop.firstChild);
   }
-  $('#popX').onclick=cerrarPop;
+  $('#popX').onclick=function(){ hoverPop=false; cerrarPop() };
+  if(hoverPop){ pop.onmouseenter=function(){ clearTimeout(hoverT) }; pop.onmouseleave=hoverCerrarLuego }
 }
-function cerrarPop(){var id=ptoSel; ptoSel=null; panPop=null; pintarBarrio(); var b=id&&document.querySelector('[data-pto="'+id+'"]'); if(b) b.focus()}
+function cerrarPop(){var id=ptoSel; ptoSel=null; hoverPop=false; panPop=null; pintarBarrio(); var b=id&&document.querySelector('[data-pto="'+id+'"]'); if(b) b.focus()}
 function puntosPropios(){
   var ya={}; (BARRIO[barrioLoc]||[]).forEach(function(p){if(p.tuyo) ya[p.tuyo]=1});
   return R.filter(function(r){return r.ll && !r.aporte && !ya[r.n] && (r.loc||'')===barrioLoc}).map(function(r){
@@ -1598,8 +1599,16 @@ function pintarBarrio(){
   $('#bCuantos').textContent=lista.length+' lugares en la lista';
   enlazarPuntos();
 }
+/* 22/12/2026: en la compu, pasar el cursor por una obra abre su tarjeta (la misma que al hacer clic).
+   Se cierra al sacar el cursor del pin y de la tarjeta; con clic queda fija. */
+var hoverPop=false, hoverT=0, PUEDE_HOVER=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
+function hoverCerrarLuego(){ clearTimeout(hoverT); hoverT=setTimeout(function(){ if(hoverPop&&ptoSel){ ptoSel=null; panPop=null; hoverPop=false; pintarBarrio() } },280) }
 function enlazarPuntos(){
-  document.querySelectorAll('[data-pto]').forEach(function(b){b.onclick=function(e){e.stopPropagation(); if(ptoSel===b.dataset.pto){cerrarPop(); return} ptoSel=b.dataset.pto; pintarBarrio(); var f=document.querySelector('#pop .pop-acc .btn, #pop .pop-acc a, #popX'); if(f) f.focus()}});
+  if(PUEDE_HOVER) document.querySelectorAll('[data-pto^="ob-"]').forEach(function(b){
+    b.onmouseenter=function(){ clearTimeout(hoverT); if(ptoSel===b.dataset.pto) return; if(ptoSel&&!hoverPop) return; ptoSel=b.dataset.pto; hoverPop=true; pintarBarrio() };
+    b.onmouseleave=function(){ if(hoverPop) hoverCerrarLuego() };
+  });
+  document.querySelectorAll('[data-pto]').forEach(function(b){b.onclick=function(e){e.stopPropagation(); if(hoverPop&&ptoSel===b.dataset.pto){hoverPop=false; clearTimeout(hoverT); var f0=document.querySelector('#pop .pop-acc .btn, #pop .pop-acc a, #popX'); if(f0) f0.focus(); return} hoverPop=false; if(ptoSel===b.dataset.pto){cerrarPop(); return} ptoSel=b.dataset.pto; pintarBarrio(); var f=document.querySelector('#pop .pop-acc .btn, #pop .pop-acc a, #popX'); if(f) f.focus()}});
   document.querySelectorAll('[data-ver]').forEach(function(b){b.onclick=function(){
     ptoSel=b.dataset.ver; var pv=puntos().concat(cortes()).filter(function(x){return x.id===ptoSel})[0]; if(MAPA&&pv&&pv.ll&&!MAPA.getBounds().pad(-0.15).contains(pv.ll)) MAPA.setView(pv.ll,Math.max(MAPA.getZoom(),16));
     var g=grupoDe(ptoSel); if(g) grupoAbierto=g.id;   /* si está agrupado, se separa el grupo */
