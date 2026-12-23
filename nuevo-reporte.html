@@ -1082,7 +1082,7 @@ function pintarPie(){
   var pie=$('#piePaso'), at=$('#atras'), sg=$('#seguir');
   var oculto=st.fin||st.vista==='aporteOk'||st.vista==='coinc'||st.vista==='recol'||(st.paso===1&&st.vista!=='riesgo'&&!st.sit);
   pie.hidden=!!(st.fin||st.vista==='aporteOk');
-  at.hidden=st.paso===1&&!st.vista;
+  at.hidden=st.paso===1&&!st.vista&&!st.resumen;
   sg.hidden=oculto;
   sg.disabled=st.envio==='enviando';
   sg.innerHTML=st.vista==='aporte'?ic('i-check')+(st.coincPropio?' Sumar a mi reporte':' Sumarme al reporte'):st.paso===4?(st.envio==='enviando'?'<span class="girando" aria-hidden="true"></span> Enviando…':st.envio==='red'||st.envio==='foto'?'Reintentar envío':ic('i-check')+' Enviar reporte'):(st.resumen?'Volver al resumen':'Continuar');
@@ -1732,14 +1732,14 @@ function paso4IA(){
   var resp=orig.q.map(function(qid){var q=PREG[qid]; if(q.texto) return st.resp[qid]?'«'+esc(st.resp[qid])+'»':null; var o=q.ops[st.resp[qid]]; return o?esc(o.t):null}).filter(Boolean);
   function fila(dt,dd,paso,chip,falta){
     return '<div class="fila'+(falta?' falta'+(err?' err':''):'')+'"><dt>'+dt+'</dt><dd>'+dd+(chip||'')+'</dd>'+
-      (paso?'<button class="btn '+(falta?'btn-azul falta-b':'btn-texto')+' btn-chico" type="button" data-cambiar="'+paso+'">'+(falta?'Completar':'Cambiar')+'<span class="sr"> '+dt.toLowerCase()+'</span></button>':'<span></span>')+'</div>';
+      (paso?'<button class="btn '+(falta?'btn-azul falta-b':'btn-texto')+' btn-chico" type="button" '+(paso==='p'?'data-cambiarprob':'data-cambiar="'+paso+'"')+'>'+(falta?'Completar':'Cambiar')+'<span class="sr"> '+dt.toLowerCase()+'</span></button>':'<span></span>')+'</div>';
   }
   var n=fr.length+(fd?1:0);
   var h='<h2 id="tituloPaso" tabindex="-1">Revisá y enviá</h2>'+errorEnvio()+
     '<div class="aviso ia">'+ic('i-ia')+'<p><b>Completamos el reporte con tu foto.</b> El problema, la ubicación, la fecha y la descripción salen de la foto y de sus datos. Revisalos: si algo no está bien, tocá «Cambiar».</p></div>';
   if(n) h+='<div class="aviso '+(err?'err':'nar')+'"'+(err?' role="alert"':'')+'>'+ic('i-info')+'<p>'+(n===1?'Falta un dato que no pudimos sacar de la foto':'Faltan '+n+' datos que no pudimos sacar de la foto')+'. Completalo'+(n===1?'':'s')+' para poder enviar.</p></div>';
   h+='<div class="rev-ia"><figure class="rev-foto"><img src="'+st.fotos[0].u+'" alt="Tu foto"></figure><dl class="resumen">'+
-    fila('Problema', esc(s.t)+'<small>Lo atiende '+esc(CATS[s.cat].n)+'</small>', 1, chipIA('problema'));
+    fila('Problema', esc(s.t)+'<small>Lo atiende '+esc(CATS[s.cat].n)+'</small>', 'p', chipIA('problema'));
   if(orig.q.length){
     if(fr.length) h+=fila('Detalles', (resp.length?resp.join(' · ')+'<br>':'')+'<span class="falta-t">Falta responder: '+fr.map(function(q){return esc(PREG[q].p)}).join(' · ')+'</span>', 1, '', true);
     else h+=fila('Detalles', resp.join(' · '), 1, chipIA('detalles'));
@@ -1752,13 +1752,20 @@ function paso4IA(){
     '<div class="campos"><div class="campo"><label for="desc">Descripción<span class="hint">'+(st.ia.campos.desc==='foto'?'Cambiala o sumá lo que no se vea en la foto.':esc(PISTA[s.id]||'Contá lo que no se vea en la foto. Es opcional.'))+'</span></label>'+
     chipIA('desc')+'<textarea id="desc" maxlength="500">'+esc(st.desc)+'</textarea><p class="cuenta"><span id="c-desc">'+st.desc.length+'</span> de 500</p></div></div>'+
     bloqueFotos('reporte')+
-    '<dl class="resumen"><div class="fila"><dt>Te avisamos</dt><dd>Por correo y en Mis Reportes<small>A la cuenta con la que ingresaste</small></dd><span></span></div></dl>'+
-    '<div class="aviso">'+ic('i-info')+'<p>La dirección, las fotos y la descripción los ve el área que lo atiende. En el mapa público el reporte aparece con la ubicación aproximada y sin tus datos.</p></div>'+
+    /* 23/12: se sacaron «Te avisamos» y el aviso de privacidad (cambio de Alejo en el canvas) */
     '<p class="nota"><b>Nota</b>Cada dato muestra de dónde salió: de la foto, de la ubicación de la foto o propuesto por la IA. Cuando el vecino lo cambia o lo confirma pasa a «Revisado por vos». Lo que la IA no pudo saber queda marcado y bloquea el envío hasta que se complete.</p>';
   return h;
 }
 
 function enlazarIA(){
+  /* «Cambiar» del problema abre directamente la lista de problemas, con la categoría actual abierta */
+  var cp=document.querySelector('[data-cambiarprob]'); if(cp) cp.onclick=function(){
+    var pv=sit(st.sitOrig||st.sit); st.ia.editado[1]=true; st.resumen=true;
+    st.prevSit={sit:st.sit, sitOrig:st.sitOrig, resp:JSON.parse(JSON.stringify(st.resp)), coinc:st.coinc};
+    st.catAbierta=pv?pv.cat:null; st.sit=null; st.sitOrig=null; st.resp={}; st.riesgo=null;
+    st.paso=1; st.vista=''; errores={}; pintar(); window.scrollTo(0,0);
+    var sel=$('#temaSel'); if(sel) sel.scrollIntoView({block:'start'});
+  };
   document.querySelectorAll('[data-ejia]').forEach(function(b){b.onclick=function(){
     var k=b.dataset.ejia; iniciarIA({u:FOTOS[k],est:'ok',ej:k}, k);
   }});
@@ -2069,7 +2076,7 @@ $('#atras').onclick=function(){
   if(st.vista==='coinc'){ st.vista=''; if(st.ia){ ir(0); return } pintar(); return }
   if(st.vista==='recol'){ st.vista=''; st.recol=null; pintar(); return }
   if(st.vista==='riesgo'){ st.vista=''; st.sit=null; pintar(); return }
-  if(st.resumen){ st.resumen=false; ir(4); return }
+  if(st.resumen){ if(!st.sit && st.prevSit){ st.sit=st.prevSit.sit; st.sitOrig=st.prevSit.sitOrig; st.resp=st.prevSit.resp; st.coinc=st.prevSit.coinc } st.prevSit=null; st.resumen=false; ir(4); return }
   ir(anteriorPaso(st.paso));
 };
 
